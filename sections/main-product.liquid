@@ -53,6 +53,16 @@
 {%- capture gallery_preview_sizes -%}(max-width: 1279px) {{ gallery_desktop_width }}, calc(({{ gallery_wide_width }} - 20px) / 1.55){%- endcapture -%}
 
 <style>
+  #shopify-section-{{ section.id }} .product__info > .product__truemed {
+    margin-block-start: var(--sp-2);
+  }
+
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .headboard-holiday-note {
+      margin-block-start: var(--sp-2);
+    }
+  }
+
   #shopify-section-{{ section.id }} {
     --section-padding-top: {{ section.settings.padding_top }}px;
     --section-padding-bottom: {{ section.settings.padding_bottom }}px;
@@ -365,7 +375,7 @@
                   {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, automatic_discount: headboard_discount, class: 'flex flex-wrap items-baseline gap-2 lg:gap-1d5' -%}
 
                   {%- if headboard_discount > 0 and pdp_variant.price > headboard_discount -%}
-                    <p class="text-sm leading-tight">Holiday Sale Price through December 24. The $500 discount applies automatically to one headboard per order in cart.</p>
+                    <p class="headboard-holiday-note text-sm leading-tight">Holiday Sale Price through December 24. The $500 discount applies automatically to one headboard per order in cart.</p>
                   {%- endif -%}
                   
                   {%- if product.quantity_price_breaks_configured? -%}
@@ -402,6 +412,13 @@
                   {{ form | payment_terms }}
                 {%- endform -%}
               </div>
+
+            {%- when 'truemed_widget' -%}
+              {%- if product.handle == 'sleep-air-purifier-headboard' and localization.country.iso_code == 'US' and block.settings.public_qualification_id != blank -%}
+                <div class="product__truemed" {{ block.shopify_attributes }}>
+                  <div id="truemed-instructions" icon-height="16" data-public-id="{{ block.settings.public_qualification_id | escape }}"></div>
+                </div>
+              {%- endif -%}
 
             {%- when 'quantity_selector' -%}
               {%- if product.available -%}
@@ -3659,6 +3676,18 @@
         {
           "type": "paragraph",
           "content": "t:sections.main-product.blocks.shop_pay_installments.settings.paragraph.content"
+        }
+      ]
+    },
+    {
+      "type": "truemed_widget",
+      "name": "Truemed HSA/FSA Widget",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "public_qualification_id",
+          "label": "Truemed public qualification ID"
         }
       ]
     },

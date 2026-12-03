@@ -100,9 +100,11 @@
     <div class="page-width relative flex flex-col items-center">
       {%- render 'section-heading', section: section -%}
 
-      <div class="truemed-hsa-fsa__widget flex items-center">
-        <div {{ widget_attrs }}></div>
-      </div>
+      {%- if section.settings.show_widget -%}
+        <div class="truemed-hsa-fsa__widget flex items-center">
+          <div {{ widget_attrs }}></div>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -116,6 +118,12 @@
     {
       "type": "paragraph",
       "content": "TrueMed widget (HSA/FSA logos). Script loads on product pages from layout/theme.liquid."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_widget",
+      "label": "Show interactive Truemed widget",
+      "default": true
     },
     {
       "type": "text",

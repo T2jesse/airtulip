@@ -155,6 +155,12 @@
           "type": "shop_pay_installments",
           "settings": {}
         },
+        "pdp_truemed_widget": {
+          "type": "truemed_widget",
+          "settings": {
+            "public_qualification_id": "tm_qual_r9u205ahnk"
+          }
+        },
         "pdp_founder_call": {
           "type": "button",
           "settings": {
@@ -210,6 +216,7 @@
         "buy_buttons",
         "affirm_pay_over_time_messaging_product_block_BiBYHe",
         "shop_pay_installments_7pLmQe",
+        "pdp_truemed_widget",
         "pdp_founder_call",
         "pdp_product_tabs",
         "sticky_buy_button"
@@ -240,6 +247,7 @@
     "pdp_truemed_hsa": {
       "type": "truemed-hsa-fsa",
       "settings": {
+        "show_widget": false,
         "public_qualification_id": "tm_qual_r9u205ahnk",
         "widget_element_id": "truemed-prequalify",
         "icon_height": 20,
@@ -252,7 +260,7 @@
         "heading_alignment": "text-center md:items-center",
         "heading_tag": "h2",
         "subheading": "",
-        "description": "<p>Eligible customers may use HSA or FSA funds at checkout with TrueMed.</p>",
+        "description": "<p>Eligible customers may use HSA or FSA funds at checkout with Truemed.</p><p>Truemed is for qualified customers. HSA/FSA tax savings vary. Learn more at <a href=\"https://www.truemed.com/disclosures\">truemed.com/disclosures</a>.</p>",
         "highlighted_text": "none",
         "highlighted_scribble": "circle",
         "color_text": "#171717",

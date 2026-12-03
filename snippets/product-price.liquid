@@ -6,6 +6,7 @@
   @param {object} [product] - Shopify product object for pricing
   @param {object} [variant] - Specific variant for single price display
   @param {boolean} [use_variant] - Show variant price vs product range
+  @param {number} [automatic_discount] - Amount in cents applied automatically to one eligible item in cart
   @param {boolean} [placeholder] - Display placeholder $19.99 price
   @param {boolean} [hide_unit_price] - Hide unit price information
   @param {boolean} [skip_to_price] - Skip quantity break considerations
@@ -31,6 +32,10 @@
 
   assign compare_at_price = target.compare_at_price
   assign price = target.price | default: 1999
+  if automatic_discount and automatic_discount > 0 and price > automatic_discount
+    assign compare_at_price = price
+    assign price = price | minus: automatic_discount
+  endif
 
   assign on_sale = false
   if compare_at_price > price

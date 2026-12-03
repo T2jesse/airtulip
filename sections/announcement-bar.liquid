@@ -28,7 +28,14 @@
   </style>
 
   {%- liquid
-    assign announcements_count = section.blocks.size
+    assign announcements = section.blocks
+    capture headboard_discount
+      render 'headboard-sale-discount'
+    endcapture
+    if headboard_discount == blank
+      assign announcements = announcements | reject: 'id', 'announcement_headboard'
+    endif
+    assign announcements_count = announcements.size
     if section.settings.enable_language_selector and localization.available_languages.size > 1
       assign enable_language_selector = true
     endif
@@ -53,7 +60,7 @@
               assign with_gradient = true
             endif
           -%}
-          {%- for block in section.blocks -%}
+          {%- for block in announcements -%}
             <div class="announcement__slide flex h-full"{% unless forloop.first %} aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
               {%- capture announcement__content -%}
                 {%- if block.settings.icon != 'none' -%}

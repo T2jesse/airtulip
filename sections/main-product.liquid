@@ -17,6 +17,14 @@
     endif
   endif
 
+  assign headboard_discount = 0
+  if product.handle == 'sleep-air-purifier-headboard' and pdp_variant.available
+    capture active_headboard_discount
+      render 'headboard-sale-discount'
+    endcapture
+    assign headboard_discount = active_headboard_discount | plus: 0
+  endif
+
   assign info_max_width_px = section.settings.info_max_width | strip | plus: 0
   assign info_max_width_active = false
   if section.settings.info_max_width_enable and info_max_width_px > 0
@@ -354,22 +362,10 @@
               -%}
               <div class="product__price grid gap-3 product__price--compare-custom" style="{{ price_compare_style | strip }}" {{ block.shopify_attributes }}>
                 <div class="no-js-hidden" id="Price-{{ section.id }}-{{ product.id }}">
-                  {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, class: 'flex flex-wrap items-baseline gap-2 lg:gap-1d5' -%}
+                  {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, automatic_discount: headboard_discount, class: 'flex flex-wrap items-baseline gap-2 lg:gap-1d5' -%}
 
-                  {%- if product.handle == 'sleep-air-purifier-headboard' and localization.country.iso_code == 'US' and cart.currency.iso_code == 'USD' and pdp_variant.available -%}
-                    {%- liquid
-                      # Match Shopify's Black Friday Deal. The automatic discount is $500 on one headboard per order.
-                      assign black_friday_discount = 50000
-                      assign black_friday_start = '2026-11-09T00:00:00-05:00' | date: '%s' | times: 1
-                      assign black_friday_end = '2026-11-30T15:38:00-05:00' | date: '%s' | times: 1
-                      assign now_time = 'now' | date: '%s' | times: 1
-                    -%}
-                    {%- if now_time >= black_friday_start and now_time < black_friday_end and pdp_variant.price > black_friday_discount -%}
-                      <div class="text-sm leading-tight">
-                        <p><strong>{{ pdp_variant.price | minus: black_friday_discount | money }}</strong> after the Black Friday discount</p>
-                        <p class="text-opacity">$500 off one headboard per order, applied automatically in cart.</p>
-                      </div>
-                    {%- endif -%}
+                  {%- if headboard_discount > 0 and pdp_variant.price > headboard_discount -%}
+                    <p class="text-sm leading-tight">Holiday Sale Price through December 24. The $500 discount applies automatically to one headboard per order in cart.</p>
                   {%- endif -%}
                   
                   {%- if product.quantity_price_breaks_configured? -%}
@@ -1082,7 +1078,7 @@
               </div>
               <div id="StickyPrice-{{ section.id }}-{{ product.id }}" class="product__price product__price--compare-custom" style="{{ sticky_price_compare_style | strip }}">
                 {%- if product.quantity_price_breaks_configured? != true -%}
-                  {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, class: 'flex flex-wrap items-center gap-2 lg:gap-1d5' -%}
+                  {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, automatic_discount: headboard_discount, class: 'flex flex-wrap items-center gap-2 lg:gap-1d5' -%}
                 {%- else -%}
                   {%- liquid
                     assign cart_qty = cart | item_count_for_variant: pdp_variant.id

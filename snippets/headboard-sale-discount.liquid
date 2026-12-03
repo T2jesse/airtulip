@@ -1,0 +1,10 @@
+{%- doc -%}
+  Outputs the active U.S. headboard discount in cents. The end time matches Shopify's automatic discount.
+{%- enddoc -%}
+{%- liquid
+  assign now_seconds = 'now' | date: '%s' | plus: 0
+  assign ends_at = '2026-12-24T23:59:59-05:00' | date: '%s' | plus: 0
+  if now_seconds < ends_at and localization.country.iso_code == 'US' and cart.currency.iso_code == 'USD'
+    echo 50000
+  endif
+-%}

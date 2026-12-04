@@ -22,6 +22,7 @@
   @param {boolean} [enable_video_autoplay] - Auto-play videos
   @param {boolean} [enable_video_looping] - Loop video playback
   @param {boolean} [first_3d_model] - Enable AR/3D viewer
+  @param {boolean} [show_headboard_spin] - Enable the interactive headboard preview on its product page
   @param {object} [spinning_block] - Spinning text overlay config
 
   @example
@@ -54,7 +55,20 @@
   if hide_variants and media_count > 1 and product.handle != 'sleep-air-purifier-headboard'
     assign media_count = media_count | minus: variant_images.size | plus: 1
   endif
-  
+
+  assign has_headboard_spin = false
+  if show_headboard_spin and product.handle == 'sleep-air-purifier-headboard'
+    assign has_headboard_spin = true
+    assign media_count = media_count | plus: 1
+
+    assign exploded_image_id = 54892808503586
+    assign exploded_image = gallery_media | where: 'id', exploded_image_id
+    assign gallery_photos = gallery_media | where: 'media_type', 'image' | reject: 'id', exploded_image_id
+    assign gallery_rich_media = gallery_media | reject: 'media_type', 'image'
+    assign gallery_media = gallery_photos | concat: exploded_image | concat: gallery_rich_media
+    assign media_after_spin = exploded_image.first | default: gallery_rich_media.first
+  endif
+
   assign featured_media = product_variant.featured_media | default: product.featured_media
   assign featured_in_gallery = gallery_media | where: 'id', featured_media.id | first
   if featured_in_gallery == blank
@@ -178,6 +192,9 @@
 
           {%- for media in gallery_media -%}
             {%- if media.id != featured_media.id -%}
+              {%- if has_headboard_spin and media.id == media_after_spin.id -%}
+                {%- render 'air-headboard-spin', section_id: section_id, image_ratio: image_ratio, image_ratio_mobile: image_ratio_mobile -%}
+              {%- endif -%}
               {%- render 'product-media',
                 product: product,
                 product_id: product_id,
@@ -199,6 +216,10 @@
               -%}
             {%- endif -%}
           {%- endfor -%}
+
+          {%- if has_headboard_spin and media_after_spin == blank -%}
+            {%- render 'air-headboard-spin', section_id: section_id, image_ratio: image_ratio, image_ratio_mobile: image_ratio_mobile -%}
+          {%- endif -%}
         </div>
       </slider-element>
 
@@ -237,11 +258,17 @@
                 position: 1
               -%}
             {%- endif -%}
-    
+
             {%- assign thumbnail_index = 1 -%}
             {%- for media in gallery_media -%}
               {%- if media.id != featured_media.id -%}
-                {%- assign thumbnail_index = thumbnail_index | plus: 1 -%}
+                {%- if has_headboard_spin and media.id == media_after_spin.id -%}
+                  {%- assign thumbnail_index = thumbnail_index | plus: 1 -%}
+                  {%- render 'air-headboard-spin', section_id: section_id, image_ratio: image_ratio, image_ratio_mobile: image_ratio_mobile, thumbnail: true -%}
+                {%- endif -%}
+                {%- unless has_headboard_spin and hide_variants and variant_images contains media.src -%}
+                  {%- assign thumbnail_index = thumbnail_index | plus: 1 -%}
+                {%- endunless -%}
                 {%- render 'product-thumbnail',
                   product: product,
                   product_variant: product_variant,
@@ -256,6 +283,10 @@
                 -%}
               {%- endif -%}
             {%- endfor -%}
+
+            {%- if has_headboard_spin and media_after_spin == blank -%}
+              {%- render 'air-headboard-spin', section_id: section_id, image_ratio: image_ratio, image_ratio_mobile: image_ratio_mobile, thumbnail: true -%}
+            {%- endif -%}
           </media-dots>
         {%- if gallery_layout != 'dots' -%}
           <template>
@@ -297,6 +328,7 @@
       </button>
     {%- endif -%}
   </div>
+
 </media-gallery>
 
 {%- if spinning_block != blank and spinning_block.settings.text != blank -%}

@@ -1,0 +1,168 @@
+{%- doc -%}
+  Renders the gallery media and thumbnail for the assembled Pearl Queen model.
+
+  @param {string} section_id - Section identifier for the gallery controls
+  @param {string} image_ratio - Desktop gallery aspect ratio
+  @param {string} image_ratio_mobile - Mobile gallery aspect ratio
+  @param {boolean} [thumbnail] - Render the thumbnail button instead of the slide
+{%- enddoc -%}
+
+{%- assign poster_url = 'at-front-still-m-576.webp' | asset_url -%}
+{%- if thumbnail -%}
+  <button
+    type="button"
+    class="product__thumbnail media media--{{ image_ratio }} mobile:media--{{ image_ratio_mobile }} air-headboard-spin__thumbnail relative overflow-hidden"
+    data-media-id="headboard-spin-{{ section_id }}"
+    data-gang-default
+    data-spin-thumbnail
+    aria-controls="HeadboardSpin-{{ section_id }}"
+    aria-current="false"
+    aria-label="View Pearl Queen Headboard in 3D"
+    style="--aspect-ratio: 1;"
+  >
+    <img src="{{ poster_url }}" width="576" height="432" alt="" loading="lazy" decoding="async">
+    <span class="air-headboard-spin__badge" aria-hidden="true">3D</span>
+  </button>
+{%- else -%}
+  <air-headboard-spin
+    id="HeadboardSpin-{{ section_id }}"
+    class="product__media card media media--{{ image_ratio }} mobile:media--{{ image_ratio_mobile }} air-headboard-spin flex w-full shrink-0 relative overflow-hidden"
+    data-media-type="image"
+    data-media-id="headboard-spin-{{ section_id }}"
+    data-gang-default
+    data-model="{{ 'at-pdp-pearl-queen.json' | asset_url }}"
+    style="--aspect-ratio: 1;"
+    role="group"
+    aria-label="Pearl Queen Headboard in 3D"
+    inert
+  >
+    <div class="air-headboard-spin__stage" data-spin-stage>
+      <img
+        class="air-headboard-spin__poster"
+        src="{{ poster_url }}"
+        width="576"
+        height="432"
+        alt="Pearl Queen AirTulip headboard viewed from the front"
+        loading="lazy"
+        decoding="async"
+      >
+      <button type="button" class="air-headboard-spin__load" data-spin-load>
+        {%- render 'icon', icon: '3d-model' -%}
+        <span data-spin-load-label>View in 3D</span>
+      </button>
+      <span class="air-headboard-spin__hint" aria-hidden="true">tap/click and drag</span>
+    </div>
+    <span class="sr-only" data-spin-status role="status"></span>
+  </air-headboard-spin>
+  <script src="{{ 'air-headboard-spin.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% stylesheet %}
+  .air-headboard-spin,
+  .air-headboard-spin__thumbnail {
+    background: #f4f2ef;
+  }
+
+  .air-headboard-spin__thumbnail > img,
+  .air-headboard-spin .air-headboard-spin__poster {
+    object-fit: contain;
+  }
+
+  .air-headboard-spin__badge {
+    position: absolute;
+    inset-block-end: 4px;
+    inset-inline-end: 4px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-foreground));
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .air-headboard-spin__stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .air-headboard-spin__stage :is(model-viewer, img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .air-headboard-spin__poster {
+    pointer-events: none;
+  }
+
+  .air-headboard-spin__stage model-viewer {
+    opacity: 0;
+    pointer-events: none;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .air-headboard-spin__stage model-viewer:active {
+    cursor: grabbing;
+  }
+
+  .air-headboard-spin__stage[data-ready] model-viewer {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .air-headboard-spin__stage[data-ready] img {
+    visibility: hidden;
+  }
+
+  .air-headboard-spin__load {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: rgb(var(--color-foreground));
+    cursor: pointer;
+    inset-block-end: 4.5rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    gap: 0.65rem;
+    min-width: max-content;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid rgb(var(--color-foreground) / 24%);
+    border-radius: 999px;
+    background: rgb(var(--color-background));
+    font-weight: 600;
+  }
+
+  [dir='rtl'] .air-headboard-spin__load {
+    transform: translateX(50%);
+  }
+
+  .air-headboard-spin__load svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .air-headboard-spin__hint {
+    position: absolute;
+    left: clamp(12px, 2vw, 22px);
+    bottom: clamp(12px, 2vw, 22px);
+    z-index: 1;
+    display: none;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    pointer-events: none;
+  }
+
+  .air-headboard-spin__stage[data-ready] .air-headboard-spin__hint {
+    display: block;
+  }
+
+  .air-headboard-spin :is([hidden], model-viewer[hidden]) {
+    display: none;
+  }
+{% endstylesheet %}

@@ -9,12 +9,19 @@
  */
 {
   "sections": {
+    "headboard_scroll_story": {
+      "type": "air-headboard-story",
+      "settings": {
+        "heading": "How The Headboard Cleans Your Air"
+      }
+    },
     "air_quality_research": {
       "type": "air-quality-research",
       "settings": {
         "layout": "feature",
         "detail_url": "/pages/science#air-quality-study",
-        "anchor": "air-quality-research"
+        "anchor": "air-quality-research",
+        "show_carpet_video": true
       }
     },
     "image_with_text_overlay_xAGVpd": {
@@ -1318,10 +1325,11 @@
   },
   "order": [
     "image_with_text_overlay_xAGVpd",
-    "top_testimonials_DeNDcE",
+    "headboard_scroll_story",
     "full_bleed_overlay_cta_gjNt74",
     "air_quality_research",
     "homepage_shark_spotlight",
+    "top_testimonials_DeNDcE",
     "multicolumn_with_icons_Di4fLz",
     "logo_list_PN4b9x",
     "countdown_timer_KVHK76",

@@ -3,6 +3,10 @@
   if section.settings.layout == 'detailed'
     assign detailed = true
   endif
+  assign show_carpet_video = false
+  if section.settings.show_carpet_video and detailed == false
+    assign show_carpet_video = true
+  endif
   assign paper_url = 'https://www.nature.com/articles/s44528-026-00030-5'
   assign cambridge_url = 'https://www.cam.ac.uk/research/news/sleep-app-tracks-link-between-air-pollution-and-a-bad-nights-sleep'
 -%}
@@ -15,7 +19,41 @@
   <div class="page-width">
     <div class="air-research__spread">
       <figure class="air-research__figure">
-        {%- if section.settings.image != blank -%}
+        {%- if show_carpet_video -%}
+          <air-research-video class="air-research__motion">
+            <picture>
+              <source
+                media="(max-width: 989px)"
+                srcset="{{ 'at-carpet-research-mobile-poster.webp' | asset_url }}"
+                width="744"
+                height="496"
+              >
+              <img
+                class="air-research__image"
+                src="{{ 'at-carpet-research-poster.webp' | asset_url }}"
+                alt="Window light catches dust and a strand of hair over carpet fibers."
+                width="714"
+                height="756"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+            <video
+              class="air-research__loop"
+              data-desktop-webm="{{ 'at-carpet-research.webm' | asset_url | escape }}"
+              data-desktop-mp4="{{ 'at-carpet-research.mp4' | asset_url | escape }}"
+              data-mobile-webm="{{ 'at-carpet-research-mobile.webm' | asset_url | escape }}"
+              data-mobile-mp4="{{ 'at-carpet-research-mobile.mp4' | asset_url | escape }}"
+              aria-hidden="true"
+              preload="none"
+              width="714"
+              height="756"
+              muted
+              loop
+              playsinline
+            ></video>
+          </air-research-video>
+        {%- elsif section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', class: 'air-research__image' }}
         {%- else -%}
           <img
@@ -119,6 +157,10 @@
   </div>
 </section>
 
+{%- if show_carpet_video -%}
+  <script src="{{ 'air-research-video.js' | asset_url }}" defer></script>
+{%- endif -%}
+
 {% stylesheet %}
   .air-research {
     --research-ink: #171717;
@@ -145,6 +187,26 @@
     object-position: 44% center;
     border-radius: 24px;
   }
+  .air-research__motion {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+  .air-research__motion .air-research__image {
+    display: block;
+    object-position: center;
+  }
+  .air-research__loop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .air-research__motion[data-frame-ready]:not([data-still]) .air-research__loop { opacity: 1; }
   .air-research__publication {
     color: var(--research-teal);
     font-size: 14px;
@@ -239,6 +301,7 @@
   @media (max-width: 989px) {
     .air-research__spread { grid-template-columns: 1fr; gap: 28px; }
     .air-research__image { aspect-ratio: 3 / 2; border-radius: 18px; object-position: center; }
+    .air-research__motion { border-radius: 18px; }
     .air-research__copy { max-width: 680px; }
     .air-research h2 { max-width: 18ch; }
     .air-research__intro { max-width: 60ch; }
@@ -273,6 +336,7 @@
       "default": "feature"
     },
     { "type": "image_picker", "id": "image", "label": "Editorial image" },
+    { "type": "checkbox", "id": "show_carpet_video", "label": "Show carpet video in homepage feature", "default": false },
     { "type": "url", "id": "detail_url", "label": "Detailed study link" },
     { "type": "text", "id": "anchor", "label": "Section anchor", "default": "air-quality-study" }
   ],

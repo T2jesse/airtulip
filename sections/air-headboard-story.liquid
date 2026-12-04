@@ -1,0 +1,112 @@
+{{ 'air-headboard-story.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'air-headboard-story.js' | asset_url }}" defer></script>
+{%- assign story_heading = section.settings.heading | default: 'Inside The AirTulip Headboard' -%}
+{%- capture room_mobile_srcset -%}{{ 'at-couple-sunny-m-576.webp' | asset_url }} 576w, {{ 'at-couple-sunny-m-768.webp' | asset_url }} 768w{%- endcapture -%}
+{%- capture room_desktop_srcset -%}{{ 'at-couple-sunny-d-1024.webp' | asset_url }} 1024w, {{ 'at-couple-sunny-d-1536.webp' | asset_url }} 1536w{%- endcapture -%}
+{%- assign room_alt = 'A couple talking in bed on a sunny winter morning, with the Pearl AirTulip headboard behind them.' -%}
+{%- capture part_details -%}
+  0.945654,0.720618~95,85~Side Intake Grilles~Air enters through grilles low on either side of the headboard.|
+  0.875224,0.666552~83,79~Pre-Filters~Just behind each grille, a removable filter catches larger particles like lint and dust.|
+  0.621728,0.470721~67,29~H14 HEPA Filters~Two pleated filters capture fine airborne particles, including pollen and pet dander.|
+  0.485994,0.576338~52,76~Activated Carbon~Full-width carbon filters help reduce odors and airborne chemicals.|
+  0.255103,0.624645~22,81~Upholstered Front~Filtered air flows gently through the fabric toward your pillow as you sleep.
+{%- endcapture -%}
+{%- assign parts = part_details | split: '|' -%}
+{%- capture exploded_still -%}
+  <figure class="at-story__exploded">
+    <div class="at-story__exploded-art">
+      <picture>
+        <source media="(max-width: 749px), (max-width: 1199px) and (orientation: portrait)" srcset="{{ 'at-hd-open-m.webp' | asset_url }}">
+        <img src="{{ 'at-hd-open-d.webp' | asset_url }}" width="1920" height="1440" loading="lazy" decoding="async" alt="Exploded view of the AirTulip headboard, with five numbered parts described below.">
+      </picture>
+      <svg viewBox="0 0 1000 750" aria-hidden="true" focusable="false">
+        {%- for detail in parts -%}
+          {%- assign values = detail | strip | split: '~' -%}
+          {%- assign pin = values[0] | split: ',' -%}
+          {%- assign marker = values[1] | split: ',' -%}
+          {%- assign pin_x = pin[0] | times: 1000 -%}
+          {%- assign pin_y = pin[1] | times: 750 -%}
+          <line x1="{{ pin_x }}" y1="{{ pin_y }}" x2="{{ marker[0] | times: 10 }}" y2="{{ marker[1] | times: 7.5 }}" />
+          <circle cx="{{ pin_x }}" cy="{{ pin_y }}" r="4.5" />
+        {%- endfor -%}
+      </svg>
+      {%- for detail in parts -%}
+        {%- assign values = detail | strip | split: '~' -%}
+        {%- assign marker = values[1] | split: ',' -%}
+        <span class="at-story__number at-story__marker" aria-hidden="true" style="left: {{ marker[0] }}%; top: {{ marker[1] }}%">{{ forloop.index }}</span>
+      {%- endfor -%}
+    </div>
+  </figure>
+{%- endcapture -%}
+
+<air-headboard-story
+  class="at-story"
+  role="region"
+  aria-labelledby="AtStoryHeading-{{ section.id }}"
+  data-motion-script="{{ 'at-continuous.js' | asset_url }}"
+  data-motion-model="{{ 'at-motion-model.json' | asset_url }}"
+>
+  <div class="at-story__stage">
+    <h2 class="at-story__title" id="AtStoryHeading-{{ section.id }}" aria-label="{{ story_heading | escape }}" tabindex="-1">
+      <span class="at-story__title-text" aria-hidden="true">{{ story_heading | escape }}</span>
+    </h2>
+    <div class="at-story__progress" aria-hidden="true"><span></span></div>
+    <div class="at-story__figure">
+      <template class="at-story__poster-template">
+        <picture>
+          <source media="(max-width: 749px), (max-width: 1199px) and (orientation: portrait)" srcset="{{ 'at-front-still-m-576.webp' | asset_url }} 576w, {{ 'at-front-still-m.webp' | asset_url }} 960w" sizes="96vw">
+          <img class="at-story__poster" src="{{ 'at-front-still-d.webp' | asset_url }}" srcset="{{ 'at-front-still-m.webp' | asset_url }} 960w, {{ 'at-front-still-d-1440.webp' | asset_url }} 1440w, {{ 'at-front-still-d.webp' | asset_url }} 1920w" sizes="min(66vw, 118svh)" width="1920" height="1440" loading="lazy" decoding="async" alt="The assembled Pearl Queen headboard, viewed straight on.">
+        </picture>
+      </template>
+      <canvas data-motion-canvas width="768" height="576" aria-hidden="true"></canvas>
+    </div>
+    <template class="at-story__fallback-template">{{ exploded_still }}</template>
+    <noscript>{{ exploded_still }}</noscript>
+    <svg class="at-story__leader" aria-hidden="true" focusable="false">
+      <path fill="none" />
+      <circle r="4" />
+    </svg>
+    <div class="at-story__notes">
+      <ol class="at-story__parts" role="list">
+        {%- for detail in parts -%}
+          {%- assign values = detail | strip | split: '~' -%}
+          <li data-point="{{ values[0] }}">
+            <span class="at-story__number at-story__part-number" aria-hidden="true">{{ forloop.index }}</span>
+            <h3>{{ values[2] }}</h3>
+            <p>{{ values[3] }}</p>
+          </li>
+        {%- endfor -%}
+      </ol>
+      <div class="at-story__steps" role="group" aria-label="Explore headboard parts"></div>
+    </div>
+    <picture class="at-story__room" style="display: none">
+      <source media="(max-width: 749px), (max-width: 1199px) and (orientation: portrait)" data-srcset="{{ room_mobile_srcset }}" sizes="max(100vw, 75svh)" width="768" height="1024">
+      <img data-src="{{ 'at-couple-sunny-d-1024.webp' | asset_url }}" data-srcset="{{ room_desktop_srcset }}" sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="{{ room_alt | escape }}">
+    </picture>
+  </div>
+</air-headboard-story>
+<script>
+  (() => {
+    const story = document.currentScript.previousElementSibling;
+    function showFallbackIfScriptFailed() {
+      if (story.classList.contains('at-running') || story.querySelector('.at-story__exploded')) return;
+      const template = story.querySelector('.at-story__fallback-template');
+      template.after(template.content.cloneNode(true));
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showFallbackIfScriptFailed, { once: true });
+    else showFallbackIfScriptFailed();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Inside The Headboard",
+  "class": "at-story-section",
+  "tag": "section",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Inside The AirTulip Headboard" }
+  ],
+  "presets": [{ "name": "Inside The Headboard" }]
+}
+{% endschema %}

@@ -126,27 +126,40 @@
   mask-image: var(--at-title-mask);
 }
 .at-running .at-story__progress {
+  --at-rail-height: clamp(124px, 26svh, 224px);
+  --at-marker-position: calc(var(--at-rail-progress, 0) * var(--at-rail-height));
   display: block;
   position: absolute;
   top: 50%;
   right: clamp(13px, 2.35vw, 40px);
   z-index: 4;
-  width: 3px;
-  height: clamp(62px, 13svh, 112px);
-  overflow: hidden;
+  width: 5px;
+  height: var(--at-rail-height);
   border-radius: 999px;
-  background: #b4abcb;
-  box-shadow: 0 0 0 1px rgba(252, 251, 249, .7);
   transform: translateY(-50%);
   pointer-events: none;
 }
-.at-story__progress span {
+.at-story__progress::before {
+  --at-rail-mask: radial-gradient(circle at 50% var(--at-marker-position), transparent 5px, #000 5.5px);
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--at-accent);
-  transform: scaleY(0);
-  transform-origin: center top;
+  background: #b4abcb;
+  -webkit-mask-image: var(--at-rail-mask);
+  mask-image: var(--at-rail-mask);
+}
+.at-story__progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #0b61cd;
+  border-radius: 50%;
+  transform: translate(-50%, calc(var(--at-marker-position) - 50%));
 }
 .at-running .at-story__figure {
   display: block;
@@ -206,10 +219,9 @@
   .at-running .at-story__stage { --at-sticky: 0px; }
   .at-running .at-story__title { inset: clamp(24px, 4.4svh, 44px) 7% auto; }
   .at-running .at-story__progress {
-    right: 10px;
-    width: 2px;
-    height: 72px;
-    transform: translateY(calc(-50% + var(--at-intro-rail-offset, 0px)));
+    --at-rail-height: 144px;
+    right: 8px;
+    width: 4px;
   }
   .at-running .at-story__figure { margin: 0; }
   .at-running .at-story__notes { left: 8%; top: min(66%, calc(92svh - 212px)); width: 84%; }

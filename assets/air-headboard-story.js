@@ -52,7 +52,7 @@
       this.motionCanvas = this.querySelector('[data-motion-canvas]');
       this.poster = this.querySelector('.at-story__poster');
       this.titleText = this.querySelector('.at-story__title-text');
-      this.progressFill = this.querySelector('.at-story__progress span');
+      this.progressRail = this.querySelector('.at-story__progress');
       this.notes = this.querySelector('.at-story__notes');
       this.list = [...this.querySelectorAll('[data-point]')];
       this.points = this.list.map(item => item.dataset.point.split(',').map(Number));
@@ -142,7 +142,7 @@
       this.progress = undefined;
       this.titleProgress = undefined;
       this.titleText?.style.removeProperty('--at-title-progress');
-      this.progressFill?.style.removeProperty('transform');
+      this.progressRail?.style.removeProperty('--at-rail-progress');
       this.current = -1;
       this.classList.remove('at-running');
       if (!this.figure) return;
@@ -271,9 +271,6 @@
       // Begin the mobile timeline as the compact opening composition fits below the preceding section.
       this.lead = title ? Math.max(0, rect.height - entryBottom - title.offsetTop) : 0;
       this.travel = Math.max(1, this.offsetHeight - rect.height + this.lead);
-      this.introRailOffset = title
-        ? entryY + entryRise + entryWidth * (frontTop + frontBottom) / 2 - rect.height / 2
-        : 0;
       this.figure.style.width = width + 'px';
       const photo = mobile
         ? { width: 768, height: 1024, x: 106, y: 357, edge: 555 }
@@ -308,10 +305,8 @@
       const top = this.getBoundingClientRect().top;
       const p = clamp((this.sticky + this.lead - top) / this.travel);
       const mobile = this.small.matches;
-      if (this.progressFill && (p !== this.progress || this.drawLeader)) {
-        this.progressFill.style.transform = 'scaleY(' + p + ')';
-        const railOffset = this.introRailOffset * (1 - ease(0.045, 0.24, p));
-        this.progressFill.parentElement.style.setProperty('--at-intro-rail-offset', railOffset + 'px');
+      if (this.progressRail && p !== this.progress) {
+        this.progressRail.style.setProperty('--at-rail-progress', p);
       }
       const titleProgress = ease(0.013, 0.123, p);
       if (this.titleText && this.titleProgress !== titleProgress) {

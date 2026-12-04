@@ -418,10 +418,20 @@
           data-plate-bg="{% if section.settings.logo_strip_plate_background_enable %}true{% else %}false{% endif %}"
         >
           <div class="hero-overlay-logo-strip__inner overflow-hidden">
+            {%- liquid
+              assign speed_percent = section.settings.logo_strip_speed_percent | default: 100
+              assign desktop_speed = section.settings.logo_strip_speed | times: speed_percent | divided_by: 100.0
+              assign touch_speed = section.settings.logo_strip_touch_speed | times: speed_percent | divided_by: 100.0
+            -%}
             <logo-list
               class="logo-list logo-list--left hero-overlay-marquee-logo-list flex items-center w-full"
-              data-speed="{{ section.settings.logo_strip_speed }}"
+              data-speed="{{ desktop_speed }}"
+              data-touch-speed="{{ touch_speed }}"
               data-direction="left"
+              data-cell-align="left"
+              data-respect-reduced-motion
+              role="group"
+              aria-label="Press and industry mentions"
             >
               <div class="logo-bar inline-flex flex-nowrap items-center justify-center w-full">
                 {%- liquid
@@ -928,8 +938,30 @@
       "step": 1,
       "unit": "x",
       "label": "Marquee speed",
-      "info": "Lower is slower (same scale as Logo list marquee). Desktop uses theme marquee; touch uses autoplay approximation.",
+      "info": "Controls desktop scrolling and the default touch timing.",
       "default": 4
+    },
+    {
+      "type": "range",
+      "id": "logo_strip_speed_percent",
+      "min": 50,
+      "max": 150,
+      "step": 1,
+      "unit": "%",
+      "label": "Speed adjustment",
+      "info": "Adjusts the desktop speed and any custom touch speed.",
+      "default": 100
+    },
+    {
+      "visible_if": "{{ section.settings.show_bottom_logo_marquee }}",
+      "type": "range",
+      "id": "logo_strip_touch_speed",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "label": "Touch speed (pixels per second)",
+      "info": "Set to zero to use the default touch timing.",
+      "default": 0
     },
     {
       "visible_if": "{{ section.settings.show_bottom_logo_marquee }}",

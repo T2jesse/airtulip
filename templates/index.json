@@ -20,6 +20,38 @@
     "image_with_text_overlay_xAGVpd": {
       "type": "image-with-text-overlay",
       "blocks": {
+        "overlay_logo_press_house_digest": {
+          "type": "overlay_logo",
+          "settings": {
+            "image": "shopify://shop_images/airtulip-press-house-digest.png",
+            "link": "",
+            "logo_custom_width": 156
+          }
+        },
+        "overlay_logo_press_yanko": {
+          "type": "overlay_logo",
+          "settings": {
+            "image": "shopify://shop_images/airtulip-press-yanko.png",
+            "link": "",
+            "logo_custom_width": 112
+          }
+        },
+        "overlay_logo_press_notebookcheck": {
+          "type": "overlay_logo",
+          "settings": {
+            "image": "shopify://shop_images/airtulip-press-notebookcheck.png",
+            "link": "",
+            "logo_custom_width": 168
+          }
+        },
+        "overlay_logo_press_bright": {
+          "type": "overlay_logo",
+          "settings": {
+            "image": "shopify://shop_images/airtulip-press-bright.png",
+            "link": "",
+            "logo_custom_width": 144
+          }
+        },
         "overlay_logo_MEEKq8": {
           "type": "overlay_logo",
           "settings": {
@@ -40,14 +72,6 @@
           "type": "overlay_logo",
           "settings": {
             "image": "shopify://shop_images/shark-tank-logo-png_seeklogo-447416_1.png",
-            "link": "",
-            "logo_custom_width": 0
-          }
-        },
-        "overlay_logo_K6Dicg": {
-          "type": "overlay_logo",
-          "settings": {
-            "image": "shopify://shop_images/Haute_Living_Logo.png",
             "link": "",
             "logo_custom_width": 0
           }
@@ -141,10 +165,13 @@
         "overlay_logo_MEEKq8",
         "overlay_logo_UFeMQ8",
         "overlay_logo_ngdRPb",
-        "overlay_logo_K6Dicg",
         "overlay_logo_CGqrfw",
         "overlay_logo_3rrrDP",
         "overlay_logo_zHyk9c",
+        "overlay_logo_press_notebookcheck",
+        "overlay_logo_press_house_digest",
+        "overlay_logo_press_yanko",
+        "overlay_logo_press_bright",
         "heading_q7Q3W7",
         "text_Dk8PTE",
         "button_ixYipm",
@@ -178,6 +205,8 @@
         "logo_strip_height": 40,
         "logo_strip_gap": 32,
         "logo_strip_speed": 2,
+        "logo_strip_speed_percent": 130,
+        "logo_strip_touch_speed": 34,
         "logo_strip_shadow_enable": true,
         "logo_strip_shadow_color": "#121212",
         "logo_strip_shadow_opacity": 90,

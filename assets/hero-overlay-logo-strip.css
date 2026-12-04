@@ -27,6 +27,15 @@
   display: flex;
 }
 
+.shopify-section.section-image-with-text-overlay .hero-overlay-logo-strip .logo-list--manual {
+  overflow-x: auto;
+}
+
+.shopify-section.section-image-with-text-overlay .hero-overlay-logo-strip .logo-list--manual .logo-bar {
+  justify-content: flex-start;
+  width: max-content;
+}
+
 .shopify-section.section-image-with-text-overlay .hero-overlay-logo-strip .logo-bar {
   align-items: center;
 }

@@ -5900,7 +5900,7 @@ class LogoList extends HTMLElement {
   }
 
   get speed() {
-    return this.hasAttribute('data-speed') ? parseInt(this.getAttribute('data-speed')) : 16;
+    return this.hasAttribute('data-speed') ? parseFloat(this.getAttribute('data-speed')) : 16;
   }
 
   get maximum() {
@@ -5928,6 +5928,12 @@ class LogoList extends HTMLElement {
 
   init() {
     if (this.childElementCount === 1) {
+      if (this.hasAttribute('data-respect-reduced-motion') && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.classList.add('logo-list--manual');
+        this.tabIndex = 0;
+        return;
+      }
+
       this.childElement.classList.add('animate');
       
       for (let index = 0; index < this.maximum; index++) {
@@ -5938,10 +5944,13 @@ class LogoList extends HTMLElement {
       }
 
       if (theme.config.isTouch) {
-        this.style.setProperty('--duration', `${33 - this.speed}s`);
+        const touchSpeed = Number(this.dataset.touchSpeed);
+        const duration = touchSpeed > 0 ? this.childElementWidth / touchSpeed : 33 - this.speed;
+        this.style.setProperty('--duration', `${duration}s`);
       }
       else {
         this.marquee = new Flickity(this, {
+          cellAlign: this.dataset.cellAlign || 'center',
           prevNextButtons: false,
           pageDots: false,
           wrapAround: true,

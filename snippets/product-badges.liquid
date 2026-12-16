@@ -17,7 +17,15 @@
 {%- enddoc -%}
 
 {%- liquid
-  if product.compare_at_price > product.price and show_save_amount
+  if product.handle == 'sleep-air-purifier-headboard' and product.available and show_save_amount
+    capture holiday_amount
+      render 'headboard-sale-discount'
+    endcapture
+    assign holiday_amount = holiday_amount | plus: 0
+  endif
+  if holiday_amount > 0 and product.price > holiday_amount
+    assign saved_amount = holiday_amount | money_without_trailing_zeros
+  elsif product.compare_at_price > product.price and show_save_amount
     if save_type == 'label'
       assign saved_amount = save_type
     elsif save_type == 'dollar'

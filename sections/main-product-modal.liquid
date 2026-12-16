@@ -173,15 +173,19 @@
                 
                 {%- when 'title' -%}
                   {%- liquid
+                    assign modal_price = block.settings.show_price
+                    if product.handle == 'sleep-air-purifier-headboard'
+                      assign modal_price = true
+                    endif
                     assign price_block = section.blocks | where: "type", "price" | first
                     assign rating_block = section.blocks | where: "type", "rating" | first
                   -%}
-                  <div class="product__title grid gap-3{% if price_block == blank and block.settings.show_price %} with-price{% endif %}" {{ block.shopify_attributes }}>
+                  <div class="product__title grid gap-3{% if price_block == blank and modal_price %} with-price{% endif %}" {{ block.shopify_attributes }}>
                     <h1 class="heading leading-none {{ block.settings.title_size }} mobile:{{ block.settings.title_size_mobile }} col-span-full">
                       <split-words class="split-words js-invisible block" data-animate="fade-up">{{ product.title }}</split-words>
                     </h1>
     
-                    {%- if price_block == blank and block.settings.show_price -%}
+                    {%- if price_block == blank and modal_price -%}
                       <div id="Price-{{ section.id }}-{{ product.id }}" class="product__price">
                         {%- render 'product-price', product: product, use_variant: true, class: 'flex flex-wrap items-baseline gap-2 lg:flex-col xl:items-end lg:gap-1d5' -%}
                         
@@ -200,7 +204,7 @@
                     -%}
                   </div>
     
-                  {%- if price_block == blank and block.settings.show_price -%}
+                  {%- if price_block == blank and modal_price -%}
                     {%- assign product_form_installment_id = 'ProductFormInstallment-' | append: section.id | append: '-' | append: product.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'installment text-sm leading-tight' -%}
                       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" />

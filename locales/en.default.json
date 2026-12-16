@@ -456,6 +456,15 @@
     "no_content": "This section doesn’t currently include any content. Add content to this section using the sidebar."
   },
   "products": {
+    "headboard": {
+      "holiday_offer": "Save $500 For a Limited Time with Our Best Sale of the Year",
+      "terms": "Automatic in cart · One headboard per order",
+      "holiday_button_html": "Shop & Save $500",
+      "holiday_cart": "Holiday Sale",
+      "options": "Explore HSA/FSA options",
+      "payment": "Qualified customers can select Truemed at checkout. Paying by regular card? See Learn more below for reimbursement steps. Eligibility and savings vary.",
+      "chat": "Chat with us"
+    },
     "general": {
       "color_swatch_trigger": "Color",
       "size_trigger": "Size",

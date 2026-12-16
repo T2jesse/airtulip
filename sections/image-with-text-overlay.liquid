@@ -42,6 +42,18 @@
     }
   {% endif -%}
 
+  #shopify-section-{{ section.id }} .holiday-shop {
+    min-width: 13.25rem;
+    font-weight: var(--font-bold);
+  }
+  #shopify-section-{{ section.id }} .banner__box:has(.holiday-shop) .rte { text-wrap: balance; }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .banner__content:has(.holiday-shop) {
+      background: linear-gradient(90deg, rgb(32 23 14 / 21%), transparent 86%);
+    }
+    #shopify-section-{{ section.id }} .holiday-shop + .button { margin-block-start: var(--sp-4); }
+  }
+
   #shopify-section-{{ section.id }} .banner__title--glow {
     isolation: isolate;
   }
@@ -380,14 +392,27 @@
                     
                   {%- when 'button' -%}
                     {%- if block.settings.button_label != blank -%}
+                      {%- liquid
+                        assign overlay_label = block.settings.button_label
+                        assign overlay_classes = 'button--fixed'
+                        if request.page_type == 'index' and block.settings.button_label == 'Shop Now' and block.settings.button_link contains 'sleep-air-purifier-headboard'
+                          capture offer
+                            render 'headboard-sale-discount'
+                          endcapture
+                          if offer != blank
+                            assign overlay_label = 'products.headboard.holiday_button_html' | t
+                            assign overlay_classes = 'holiday-shop'
+                          endif
+                        endif
+                      -%}
                       {%- render 'button',
-                        label: block.settings.button_label,
+                        label: overlay_label,
                         link: block.settings.button_link,
                         size: block.settings.button_size,
                         style: block.settings.button_style,
                         external: block.settings.button_external,
                         show_icon: block.settings.button_icon,
-                        classes: 'button--fixed',
+                        classes: overlay_classes,
                         shopify_attributes: block.shopify_attributes
                       -%}
                     {%- endif -%}

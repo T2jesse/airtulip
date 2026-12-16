@@ -2,11 +2,27 @@ if (!customElements.get('mobile-dock')) {
   const positionChatLauncher = () => {
     const widget = document.querySelector('chat-widget[source="custom-code"]');
     const shadowRoot = widget?.shadowRoot;
-    if (!shadowRoot || shadowRoot.querySelector('[data-mobile-dock-chat]')) return;
+    if (!shadowRoot) return;
+    const chatButton = document.querySelector('[data-headboard-chat-button]');
+    const chat = window.leadConnector?.chatWidget;
+    if (chatButton?.hidden && typeof chat?.openWidget === 'function') {
+      chatButton.addEventListener('click', () => chat.openWidget());
+      chatButton.hidden = false;
+    }
+    widget.toggleAttribute('data-inline-chat', Boolean(chatButton && !chatButton.hidden));
+    if (shadowRoot.querySelector('[data-mobile-dock-chat]')) return;
 
     const style = document.createElement('style');
     style.setAttribute('data-mobile-dock-chat', '');
     style.textContent = `
+      .lc_text-widget--prompt,
+      :host([data-inline-chat]:not([data-active="true"])) #lc_text-widget--btn {
+        display: none !important;
+      }
+      :host(:not([data-active="true"])) .lc_text-widget--bubble {
+        width: 44px !important;
+        height: 44px !important;
+      }
       @media screen and (max-width: 767px) {
         #lc_text-widget--btn {
           translate: 0 calc(0px - var(--mobile-dock-height, 0px) - var(--mobile-sticky-buy-height, 0px));
@@ -18,7 +34,18 @@ if (!customElements.get('mobile-dock')) {
 
   // The widget may finish after the theme has initialized the dock.
   window.addEventListener('LC_chatWidgetLoaded', positionChatLauncher);
+  document.addEventListener('shopify:section:load', positionChatLauncher);
+  window.addEventListener('load', positionChatLauncher, { once: true });
   positionChatLauncher();
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-payment-help]');
+    if (!button) return;
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    button.setAttribute('aria-expanded', String(!panel.hidden));
+  });
 
   customElements.define(
     'mobile-dock',

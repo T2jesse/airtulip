@@ -193,7 +193,11 @@
                                   <ul class="discounts grid gap-2" role="list" aria-label="{{ 'customer.order.discounts' | t | escape }}">
                                     {%- for discount_allocation in item.line_level_discount_allocations -%}
                                       <li class="discounts__discount text-xs flex flex-wrap items-center gap-1">
-                                        <span class="badge badge--highlight flex items-center gap-1d5 font-medium leading-none rounded-full">{{ discount_allocation.discount_application.title }}</span>
+                                        <span class="badge badge--highlight flex items-center gap-1d5 font-medium leading-none rounded-full">{%- if item.product.handle == 'sleep-air-purifier-headboard' and discount_allocation.discount_application.title == 'Black Friday Sale Extended' -%}
+                                      {{- 'products.headboard.holiday_cart' | t -}}
+                                    {%- else -%}
+                                      {{- discount_allocation.discount_application.title | escape -}}
+                                    {%- endif -%}</span>
                                         <span class="badge badge--onsale flex items-center gap-1d5 font-medium leading-none rounded-full">-{{ discount_allocation.amount | money }}</span>
                                       </li>
                                     {%- endfor -%}

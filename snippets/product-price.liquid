@@ -30,6 +30,12 @@
     assign target = product
   endif
 
+  if automatic_discount == nil and product.handle == 'sleep-air-purifier-headboard' and target.available
+    capture offer_amount
+      render 'headboard-sale-discount'
+    endcapture
+    assign automatic_discount = offer_amount | plus: 0
+  endif
   assign compare_at_price = target.compare_at_price
   assign price = target.price | default: 1999
   if automatic_discount and automatic_discount > 0 and price > automatic_discount
@@ -56,9 +62,9 @@
       if product.quantity_price_breaks_configured? != true or skip_to_price
         if target == product and product.price_varies
           if settings.currency_code_enabled
-            assign price_min = product.price_min | money_with_currency
+            assign price_min = price | money_with_currency
           else
-            assign price_min = product.price_min | money
+            assign price_min = price | money
           endif
           echo 'products.price.from_price_html' | t: price: price_min
         else

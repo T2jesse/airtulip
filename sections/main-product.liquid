@@ -57,10 +57,32 @@
     margin-block-start: var(--sp-2);
   }
 
-  @media screen and (max-width: 767px) {
-    #shopify-section-{{ section.id }} .headboard-holiday-note {
-      margin-block-start: var(--sp-2);
+  #shopify-section-{{ section.id }} [data-headboard-purchase] {
+    & > .product__price { margin-block-start: var(--sp-4); }
+    & > .headboard-help { margin-block-start: var(--sp-2); }
+    & > .variant-picker { margin-block-start: var(--sp-4); }
+    & > .product-form-wrapper { margin-block-start: var(--sp-5); }
+    & > .product__price .price__regular { font-size: clamp(22px, 2vw, 26px); }
+    & .headboard-holiday-note { font-size: 16px; margin-block-start: var(--sp-1); text-wrap: balance; }
+    & .headboard-holiday-note span { margin-block-start: var(--sp-1); }
+  }
+  /* Fractional widths at browser zoom fall between the two theme slider rules. */
+  @media screen and (1023px < width < 1024px) {
+    #shopify-section-{{ section.id }} .product__gallery-container:has(+ [data-headboard-purchase]) .slider--desktop.slider--tablet {
+      overflow: auto hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
     }
+  }
+  @media screen and (768px <= width < 1024px) {
+    #shopify-section-{{ section.id }} [data-headboard-purchase] .product__anchor-help__tooltip {
+      inset-inline: auto 0;
+      transform: none;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} [data-headboard-purchase] > .product__price { margin-block-start: 10px; }
+    #shopify-section-{{ section.id }} [data-headboard-purchase] .headboard-holiday-note { font-size: 15px; max-width: 320px; }
   }
 
   #shopify-section-{{ section.id }} {
@@ -252,6 +274,7 @@
       {%- endif -%}
 
       <product-info
+        {% if product.handle == 'sleep-air-purifier-headboard' %}data-headboard-purchase{% endif %}
         id="ProductInfo-{{ section.id }}-{{ product.id }}"
         class="product__info{% if section.settings.enable_sticky_info %} md:sticky{% endif %} block w-full"
         data-animate="fade-up"
@@ -376,7 +399,8 @@
                   {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, automatic_discount: headboard_discount, class: 'flex flex-wrap items-baseline gap-2 lg:gap-1d5' -%}
 
                   {%- if headboard_discount > 0 and pdp_variant.price > headboard_discount -%}
-                    <p class="headboard-holiday-note text-sm leading-tight">Holiday Sale Price through December 24. The $500 discount applies automatically to one headboard per order in cart.</p>
+                    <p class="headboard-holiday-note text-sm leading-tight"><strong>{{ 'products.headboard.holiday_offer' | t }}</strong>
+                      <span class="block text-sm text-opacity">{{ 'products.headboard.terms' | t }}</span></p>
                   {%- endif -%}
                   
                   {%- if product.quantity_price_breaks_configured? -%}
@@ -401,6 +425,17 @@
                   {%- endif -%}
                 {%- endif -%}
               </div>
+
+              {%- if product.handle == 'sleep-air-purifier-headboard' -%}
+                <div class="headboard-help flex items-center flex-wrap gap-4 text-sm">
+                  {%- assign payment_widget = section.blocks | where: 'type', 'truemed_widget' | first -%}
+                  {%- if localization.country.iso_code == 'US' and payment_widget.settings.public_qualification_id != blank -%}
+                    <button type="button" class="link" aria-expanded="false" aria-controls="PaymentHelp-{{ section.id }}" data-payment-help>{{ 'products.headboard.options' | t }}</button>
+                  {%- endif -%}
+                  <button type="button" class="link" data-headboard-chat-button hidden>{{ 'products.headboard.chat' | t }}</button>
+                  <p class="w-full leading-normal" id="PaymentHelp-{{ section.id }}" hidden>{{ 'products.headboard.payment' | t }}</p>
+                </div>
+              {%- endif -%}
 
             {%- when 'scroll_anchor_link' -%}
               {%- render 'product-scroll-anchor-link', block: block, section: section -%}

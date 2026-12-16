@@ -18,10 +18,10 @@
           "type": "announcement",
           "settings": {
             "icon": "none",
-            "text": "Holiday Sale Extended · $500 Off an AirTulip Headboard Through Dec 24",
+            "text": "$500 off one AirTulip headboard through Dec 24 →",
             "link": "shopify://products/sleep-air-purifier-headboard",
             "hide_icon_mobile": true,
-            "text_mobile": "$500 Off a Headboard Through Dec 24",
+            "text_mobile": "$500 off one headboard through Dec 24 →",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -42,7 +42,7 @@
           "type": "announcement",
           "settings": {
             "icon": "none",
-            "text": "HSA/FSA eligable",
+            "text": "HSA/FSA options for qualified customers",
             "link": "",
             "hide_icon_mobile": true,
             "text_mobile": "",
@@ -53,8 +53,8 @@
       },
       "block_order": [
         "announcement_headboard",
-        "announcement_dQtrRm",
-        "announcement-2"
+        "announcement-2",
+        "announcement_dQtrRm"
       ],
       "settings": {
         "show_social": false,

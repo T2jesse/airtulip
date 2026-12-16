@@ -1378,6 +1378,10 @@
         },
         "show_navigation": {
           "label": "Show navigation"
+        },
+        "nav_arrow_opacity": {
+          "label": "Navigation arrow opacity",
+          "info": "Adjust the visibility of the previous and next announcement arrows."
         }
       },
       "blocks": {
@@ -3611,9 +3615,9 @@
               "label": "Desktop max width",
               "info": "Caps the sticky bar width as a percent of the viewport on large screens. Still never wider than the theme page content width."
             },
-            "desktop_max_width_percent": {
-              "label": "Desktop max width",
-              "info": "Caps the sticky bar width as a percent of the viewport on large screens. Still never wider than the theme page content width."
+            "reveal_after_section_id": {
+              "label": "Show after section",
+              "info": "Enter the section ID after which the sticky buy button should appear."
             }
           }
         }

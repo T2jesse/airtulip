@@ -18,11 +18,14 @@
   endif
 
   assign headboard_discount = 0
-  if product.handle == 'sleep-air-purifier-headboard' and pdp_variant.available
+  if product.handle == 'sleep-air-purifier-headboard'
     capture active_headboard_discount
       render 'headboard-sale-discount'
     endcapture
-    assign headboard_discount = active_headboard_discount | plus: 0
+    assign offer_discount = active_headboard_discount | plus: 0
+    if pdp_variant.available
+      assign headboard_discount = offer_discount
+    endif
   endif
 
   assign info_max_width_px = section.settings.info_max_width | strip | plus: 0
@@ -1319,7 +1322,11 @@
   {%- endif -%}
   
   <script type="application/ld+json">
-    {{- product | structured_data -}}
+    {%- if offer_discount > 0 -%}
+      {%- render 'headboard-offer', product: product, discount: offer_discount -%}
+    {%- else -%}
+      {{- product | structured_data -}}
+    {%- endif -%}
   </script>
 </div>
 

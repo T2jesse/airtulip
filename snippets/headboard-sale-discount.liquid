@@ -1,10 +1,17 @@
 {%- doc -%}
-  Outputs the active U.S. headboard discount in cents. The end time matches Shopify's automatic discount.
+  Outputs the active U.S. headboard discount in cents or its Shopify expiry for search.
+  @param {boolean} [expiry] - Return the ISO 8601 end time instead of cents.
 {%- enddoc -%}
 {%- liquid
   assign now_seconds = 'now' | date: '%s' | plus: 0
-  assign ends_at = '2026-12-24T23:59:59-05:00' | date: '%s' | plus: 0
-  if now_seconds < ends_at and localization.country.iso_code == 'US' and cart.currency.iso_code == 'USD'
-    echo 50000
+  assign starts_at = '2026-11-09T00:00:00-05:00' | date: '%s' | plus: 0
+  assign end_time = '2026-12-24T23:59:59-05:00'
+  assign ends_at = end_time | date: '%s' | plus: 0
+  if now_seconds >= starts_at and now_seconds < ends_at and localization.country.iso_code == 'US' and cart.currency.iso_code == 'USD'
+    if expiry
+      echo end_time
+    else
+      echo 50000
+    endif
   endif
 -%}

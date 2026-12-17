@@ -79,7 +79,7 @@
     "header": {
       "type": "header",
       "settings": {
-        "logo_h1": true,
+        "logo_h1": false,
         "menu": "main-menu",
         "menu_mobile": "",
         "menu_active": "block",

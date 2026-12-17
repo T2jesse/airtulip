@@ -41,6 +41,19 @@
 
               for collection in collections
                 render 'collection-card', collection: collection, image_type: section.settings.image_type, image_ratio: section.settings.image_ratio, overlay_content: section.settings.overlay_content, show_products_count: section.settings.show_products_count
+              else
+                comment
+                  Keep the directory useful until the first collection is published.
+                  Only show products available in this market.
+                endcomment
+                assign handles = 'sleep-air-purifier-headboard,free-air-purifier-headboard-fabric-color-swatch-box,air-particle-meter-loan,replacement-filter-set' | split: ','
+                for handle in handles
+                  assign item = all_products[handle]
+                  if item == blank or item.available == false
+                    continue
+                  endif
+                  render 'product-card', product: item, product_id: item.id, section_id: section.id, image_ratio: settings.product_image_ratio, image_fill: settings.product_image_fill, show_color_swatches: settings.product_color_swatches, show_rating: settings.product_rating
+                endfor
               endfor
 
             else
@@ -51,6 +64,9 @@
             endif
           -%}
         </motion-list>
+        {%- if paginate.items == 0 and section.settings.display_type == 'all' -%}
+          <a class="reversed-link self-center" href="{{ routes.all_products_collection_url }}">{{ 'sections.featured_collection.view_all' | t }}</a>
+        {%- endif -%}
 
         {%- liquid
           if paginate.pages > 1 and section.settings.display_type == 'all'

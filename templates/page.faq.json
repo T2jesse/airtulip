@@ -30,7 +30,7 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "FAQ's",
+            "heading": "AirTulip Sleep FAQs",
             "heading_size": "title-lg tracking-heading",
             "heading_tag": "h1",
             "highlighted_text": "none",
@@ -40,7 +40,7 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "<p>See some of your most asked questions about Airtulip Sleep here. Please reach out and send us a message with any questions or concerns beyond what you find here. We've love to talk with you!</p>",
+            "text": "<p>Find answers about delivery, returns, installation and caring for your headboard.</p>",
             "text_font": "body",
             "text_size": "subtext-md",
             "text_max_size": 32,
@@ -104,7 +104,7 @@
           "type": "rich-text",
           "settings": {
             "heading": "Shipping & Returns",
-            "text": "<p>Below are some common questions about shipping, returns, and exchanges</p>",
+            "text": "<p>Learn when your order will arrive and how the 30-night trial works.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -149,7 +149,7 @@
           "type": "rich-text",
           "settings": {
             "heading": "Orders",
-            "text": "<p>Below are some of our common questions about orders</p>",
+            "text": "<p>Get help with payment, order changes and custom designs.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -157,7 +157,7 @@
         "question_5": {
           "type": "question",
           "settings": {
-            "title": "Why is my order made to order?",
+            "title": "Why is each headboard made to order?",
             "text": "<p>Each headboard is <strong>hand-assembled in the U.S.</strong> (New York City and Detroit) to your size and fabric choice. That bespoke process is why lead times are longer than mass-market furniture, and why changes are easiest early in production.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
@@ -167,7 +167,7 @@
           "type": "question",
           "settings": {
             "title": "What payment options do you accept?",
-            "text": "<p>We accept major credit and debit cards, Shop Pay, and other methods shown at checkout. Financing or HSA/FSA options may appear on the product page when available.</p><p>We also offer financing through our partnership with Affirm. Click the link on the product page to see your potential interest-free monthly plan options. <a href=\"/products/sleep-air-purifier-headboard\" title=\"AirTulip Sleep - Air Purifying Headboard\">Airtulip Sleep</a></p>",
+            "text": "<p>We accept major credit and debit cards, Shop Pay, and other methods shown at checkout. Financing or HSA/FSA options may appear on the product page when available.</p><p>We also offer financing through our partnership with Affirm. Click the link on the product page to see your potential interest-free monthly plan options. <a href=\"/products/sleep-air-purifier-headboard\" title=\"AirTulip Sleep - Air Purifying Headboard\">AirTulip Sleep</a></p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -194,7 +194,7 @@
           "type": "rich-text",
           "settings": {
             "heading": "Products",
-            "text": "<p>Below are some common questions about our products</p>",
+            "text": "<p>Check dimensions, sound levels and filter replacement schedules.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -274,8 +274,8 @@
         "contact": {
           "type": "contact",
           "settings": {
-            "heading": "Didn't find your answer?",
-            "text": "<p>Don't hesitate to contact us</p>",
+            "heading": "Still Have Questions?",
+            "text": "<p>Send us your question using the form below.</p>",
             "show_phone": false,
             "avatar_height": 60,
             "highlighted_text": "none",

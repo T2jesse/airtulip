@@ -17,6 +17,19 @@
   if request.page_type == 'product'
     assign og_title = product.title | strip_html
     assign og_type = 'product'
+    assign og_price = product.price | money_without_currency | strip_html
+    if product.handle == 'sleep-air-purifier-headboard'
+      assign selected = product.selected_or_first_available_variant
+      assign price_cents = selected.price
+      capture sale_amount
+        render 'headboard-sale-discount'
+      endcapture
+      assign discount = sale_amount | plus: 0
+      if selected.available and discount > 0 and price_cents > discount
+        assign price_cents = price_cents | minus: discount
+      endif
+      assign og_price = price_cents | divided_by: 100.0
+    endif
   elsif request.page_type == 'article'
     assign og_title = article.title | strip_html
     assign og_type = 'article'
@@ -34,7 +47,7 @@
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:description" content="{{ og_description | strip_html }}">
 {%- if request.page_type == 'product' -%}
-  <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+  <meta property="og:price:amount" content="{{ og_price }}">
   <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
 {%- endif -%}
 {%- if page_image -%}

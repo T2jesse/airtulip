@@ -1,0 +1,64 @@
+{%- doc -%}
+  Shopify's structured_data filter omits automatic cart discounts. During the sale,
+  keep the native group and variant identities and describe one unit per offer.
+  @param {product} product - AirTulip Sleep headboard, with Color and Size options.
+  @param {number} discount - Active US discount in cents.
+{%- enddoc -%}
+{%- liquid
+  capture expiry
+    render 'headboard-sale-discount', expiry: true
+  endcapture
+  assign currency = cart.currency.iso_code
+  assign group_id = product.id | append: ''
+-%}
+{
+  "@context": "https://schema.org",
+  "@type": "ProductGroup",
+  "@id": {{ product.url | append: '#product' | json }},
+  "productGroupID": {{ group_id | json }},
+  "url": {{ canonical_url | json }},
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | strip | json }},
+  "brand": {"@type": "Brand", "name": {{ product.vendor | json }}},
+  "category": {{ product.category.name | default: product.type | json }},
+  "variesBy": ["https://schema.org/color", "https://schema.org/size"],
+  "hasVariant": [
+    {%- for variant in product.variants -%}
+      {%- liquid
+        assign variant_path = product.url | append: '?variant=' | append: variant.id
+        assign variant_url = canonical_url | append: '?variant=' | append: variant.id
+        assign photo = variant.featured_image | default: product.featured_image
+        assign unit_price = variant.price
+        if variant.available and variant.price > discount
+          assign unit_price = variant.price | minus: discount
+        endif
+      -%}
+      {
+        "@type": "Product",
+        "@id": {{ variant_path | append: '#variant' | json }},
+        "name": {{ product.title | append: ' - ' | append: variant.title | json }},
+        "sku": {{ variant.sku | json }},
+        "color": {{ variant.option1 | json }},
+        "size": {{ variant.option2 | json }},
+        "image": {{ photo | image_url: width: 1920 | prepend: 'https:' | json }},
+        "offers": {
+          "@type": "Offer",
+          "@id": {{ variant_path | append: '#offer' | json }},
+          "url": {{ variant_url | json }},
+          "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+          "priceCurrency": {{ currency | json }},
+          "price": {{ unit_price | divided_by: 100.0 | json }}
+          {%- if unit_price < variant.price -%},
+            "priceValidUntil": {{ expiry | strip | json }},
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceType": "https://schema.org/StrikethroughPrice",
+              "priceCurrency": {{ currency | json }},
+              "price": {{ variant.price | divided_by: 100.0 | json }}
+            }
+          {%- endif -%}
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}

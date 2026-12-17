@@ -146,6 +146,31 @@
       column-gap: clamp(1rem, 2.2vw, 1.75rem);
     }
   }
+  {%- if section.settings.night_hero -%}
+  #shopify-section-{{ section.id }} .banner { background: #071017; }
+  #shopify-section-{{ section.id }} .banner__image { object-position: 78% center; }
+  @media (min-width: 768px) and (max-width: 1100px) {
+    #shopify-section-{{ section.id }} .banner__image { object-position: 65% center; }
+  }
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .banner { min-height: 660px; }
+    #shopify-section-{{ section.id }} picture.media {
+      position: absolute;
+      inset: auto 0 0;
+      height: 375px;
+      mask-image: linear-gradient(transparent, #000 12%);
+    }
+    #shopify-section-{{ section.id }} .banner__image { object-position: 81% center; }
+    #shopify-section-{{ section.id }} .banner__box { padding-top: 22px; }
+    #shopify-section-{{ section.id }} .banner__box a.button {
+      min-height: 44px;
+      min-width: 0;
+      padding: 10px 7px;
+      font-size: 13px;
+      margin: 16px 9px 0 0;
+    }
+  }
+  {%- endif -%}
 </style>
 
 {%- if section.settings.show_bottom_logo_marquee and iwto_overlay_logo_count > 0 -%}
@@ -157,7 +182,17 @@
     <div class="banner media--{{ section.settings.image_height }} mobile:media--{{ section.settings.image_height_mobile }} relative">
       <media-element class="banner__media block w-full h-full overflow-hidden"{% if section.settings.enable_parallax %} data-parallax="0.3" data-parallax-dir="{{ section.settings.parallax_direction }}"{% endif %}>
         <picture class="media media--height block w-full h-full relative overflow-hidden" is="animate-picture" data-animate="zoom-out">
-          {%- if section.settings.image != blank -%}
+          {%- if section.settings.night_hero -%}
+            <img
+              src="{{ 'airtulip-night-hero.webp' | asset_url }}"
+              width="1902"
+              height="827"
+              alt="Illustrated airflow from the AirTulip headboard above a sleeping woman"
+              class="banner__image"
+              loading="{{ loading }}"
+              fetchpriority="{{ fetchpriority }}"
+            >
+          {%- elsif section.settings.image != blank -%}
             {%- capture sizes -%}{% if section.settings.full_width %}100vw{% else %}min({{ settings.page_width }}px, 100vw){% endif %}{%- endcapture -%}
             {%- if section.settings.image_mobile -%}
               <source
@@ -573,6 +608,12 @@
       "id": "transparent_header",
       "label": "t:sections.global.settings.transparent_header.label",
       "info": "t:sections.global.settings.transparent_header.info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "night_hero",
+      "label": "Use nighttime airflow photo instead of selected images",
       "default": false
     },
     {

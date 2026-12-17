@@ -186,6 +186,7 @@
       ],
       "settings": {
         "transparent_header": false,
+        "night_hero": true,
         "image": "shopify://shop_images/airtulip_headboard_in_bedroom_with_couple_breathing_pure_air_49846c2b-37d1-422d-94a5-87ff0838bec9.jpg",
         "image_height": "800px",
         "content_width": "small",

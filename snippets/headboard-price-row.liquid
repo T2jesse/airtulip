@@ -1,0 +1,55 @@
+{%- doc -%}
+  @param {number} original - Original unit price in cents
+  @param {number} final - Discounted unit price in cents
+  @param {boolean} [starts_at] - Indicate the lowest variant price
+{%- enddoc -%}
+{%- liquid
+  assign was = original | money_without_trailing_zeros
+  assign now_price = final | money_without_trailing_zeros
+  assign savings = original | minus: final | money_without_trailing_zeros
+  if settings.currency_code_enabled
+    assign was = original | money_with_currency
+    assign now_price = final | money_with_currency
+    assign savings = original | minus: final | money_with_currency
+  endif
+-%}
+<span class="at-sale-row">
+  <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
+  <s>{{ was }}</s>
+  <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
+  <strong>{% if starts_at %}{{ 'products.price.from_price_html' | t: price: now_price }}{% else %}{{ now_price }}{% endif %}</strong>
+  <strong class="at-sale-row__saving">{{ 'products.headboard.sale_savings' | t: amount: savings }}</strong>
+</span>
+{% stylesheet %}
+  .at-sale-row {
+    display: inline-flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 4px .45em;
+    max-width: 100%;
+    line-height: 1.25;
+    color: #000;
+    font-weight: 700;
+  }
+  .at-sale-row > :is(s, strong) { font-size: inherit; white-space: nowrap; font-weight: inherit; }
+  .at-sale-row > s { color: #707070; font-weight: 500; text-decoration-thickness: .075em; }
+  .at-sale-row > strong.at-sale-row__saving { font-size: max(12px, .78em); color: #000; }
+  .at-sale-row small { font-size: .85em; }
+  .product-card__details:has(.at-sale-row) { flex-direction: column; align-items: flex-start; }
+  .product-card__details .price:has(.at-sale-row) { flex-direction: row; max-width: 100%; }
+  .product-card__details .at-sale-row { font-size: 15px; }
+  [data-headboard-purchase] > .product__price .at-sale-row { font-size: clamp(22px, 1.8vw, 26px); }
+  @media (min-width: 768px) {
+    .product-sticky-form--layout-full .product-sticky-form__card:has(.at-sale-row) { min-width: min(610px, 100%); }
+  }
+  @media (max-width: 767px) {
+    .product-sticky-form--layout-full .product-sticky-form__card:has(.at-sale-row) {
+      max-width: 100%;
+      padding-inline: clamp(10px, 3vw, 16px);
+    }
+    .product-sticky-form__variant:has(.at-sale-row) { column-gap: 8px; }
+    .product-sticky-form .at-sale-row { font-size: clamp(13px, 4.2vw, 18px); }
+    .product__price .at-sale-row { column-gap: .35em; }
+    .product-card__details .at-sale-row { font-size: 13px; gap: 4px; }
+  }
+{% endstylesheet %}

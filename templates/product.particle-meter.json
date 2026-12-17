@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "particle-meter",
+      "settings": {
+        "booking_url": "https://links.t2consulting.co/widget/booking/Olkf9RVkiRZAHadoesx8?utm_source=airtulip&utm_medium=website&utm_campaign=particle_meter_loan&utm_content=meter_pdp"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

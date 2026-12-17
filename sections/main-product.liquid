@@ -66,6 +66,28 @@
     & .headboard-holiday-note { font-size: 16px; margin-block-start: var(--sp-1); text-wrap: balance; }
     & .headboard-holiday-note span { margin-block-start: var(--sp-1); }
   }
+  #shopify-section-{{ section.id }} .meter-loan {
+    scroll-margin-block-start: 10rem;
+    background: rgb(var(--color-foreground) / 0.04);
+    border-radius: var(--rounded-block);
+    margin-block-start: var(--sp-4);
+    padding-inline: var(--sp-4);
+  }
+  .meter-loan summary {
+    padding-block: var(--sp-4);
+    list-style: none;
+  }
+  .meter-loan summary::-webkit-details-marker { display: none; }
+  .meter-loan[open] summary > .icon { transform: rotate(45deg); }
+  .meter-loan ol {
+    list-style: decimal;
+    padding-block-start: var(--sp-2);
+    padding-inline-start: 1.25em;
+    line-height: 1.5;
+  }
+  .meter-loan li + li { margin-block-start: var(--sp-2); }
+  .meter-loan li::marker { font-weight: var(--font-bold); }
+  .meter-loan .meter-actions { padding-block: var(--sp-4); }
   /* Fractional widths at browser zoom fall between the two theme slider rules. */
   @media screen and (1023px < width < 1024px) {
     #shopify-section-{{ section.id }} .product__gallery-container:has(+ [data-headboard-purchase]) .slider--desktop.slider--tablet {
@@ -760,6 +782,37 @@
                 show_price: block.settings.show_price,
               -%}
 
+            {%- when 'particle_meter_loan' -%}
+              {%- if product.handle == 'sleep-air-purifier-headboard' and localization.country.iso_code == 'US' and cart.currency.iso_code == 'USD' and block.settings.booking_url != blank and block.settings.deposit_usd > 0 -%}
+                {%- assign deposit = block.settings.deposit_usd | times: 100 | money_without_trailing_zeros -%}
+                <details id="particle-meter-loan" class="meter-loan" {{ block.shopify_attributes }}>
+                  <summary class="flex items-center justify-between gap-3 cursor-pointer">
+                    <span class="flex items-center gap-3">
+                      <svg class="shrink-0" width="28" height="32" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                        <rect x="4" y="6" width="20" height="24" rx="4"/>
+                        <path d="M11 6V2h6v4M8 20h12M10 17v-2m4 2v-6m4 6v-4"/>
+                        <circle cx="14" cy="25" r="1.5"/>
+                      </svg>
+                      <span class="grid gap-1">
+                        <span class="font-medium text-base leading-tight">{{ 'products.meter_loan.heading' | t }}</span>
+                        <span class="text-sm text-opacity leading-tight">{{ 'products.meter_loan.terms' | t: deposit: deposit }}</span>
+                      </span>
+                    </span>
+                    {%- render 'icon', icon: 'plus-2', size: 'xs', class: 'shrink-0' -%}
+                  </summary>
+                  <ol class="text-sm">
+                    <li>{{ 'products.meter_loan.approval' | t }}</li>
+                    <li>{{ 'products.meter_loan.measure' | t }}</li>
+                    <li>{{ 'products.meter_loan.return' | t: fee: deposit }}</li>
+                  </ol>
+                  {%- assign loan_product = all_products['air-particle-meter-loan'] -%}
+                  {%- if loan_product != blank -%}
+                    <a class="link inline-block text-sm" href="{{ loan_product.url }}">{{ loan_product.title | escape }}</a>
+                  {%- endif -%}
+                  {%- render 'meter-actions', loan: loan_product, booking: block.settings.booking_url, section_id: section.id -%}
+                </details>
+              {%- endif -%}
+
             {%- when 'button' -%}
               {%- if block.settings.button_label != blank -%}
                 <div {{ block.shopify_attributes }}>
@@ -1120,7 +1173,14 @@
               </div>
             {%- endif -%}
 
-            <div class="grid gap-2">
+            {%- assign sticky_headboard = false -%}
+            {%- if product.handle == 'sleep-air-purifier-headboard' and product.options.size == 2 -%}
+              {%- assign sticky_headboard = true -%}
+            {%- endif -%}
+            <div class="{% if sticky_headboard %}at-sticky-info{% else %}grid gap-2{% endif %}">
+              {%- if sticky_headboard -%}
+                {%- render 'sticky-headboard', product: product -%}
+              {%- else -%}
               <div class="grid gap-1">
                 <p class="text-base font-medium leading-tight">{{ product.title }}</p>
                 {%- unless product.has_only_default_variant -%}
@@ -1129,6 +1189,7 @@
                   </div>
                 {%- endunless -%}
               </div>
+              {%- endif -%}
               <div id="StickyPrice-{{ section.id }}-{{ product.id }}" class="product__price product__price--compare-custom" style="{{ sticky_price_compare_style | strip }}">
                 {%- if product.quantity_price_breaks_configured? != true -%}
                   {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, automatic_discount: headboard_discount, class: 'flex flex-wrap items-center gap-2 lg:gap-1d5' -%}
@@ -1221,6 +1282,7 @@
             <button
               type="submit"
               name="add"
+              aria-label="{{ 'products.product.add_to_cart' | t | escape }}"
               form="{{ product_form_id }}"
               class="button button--primary"
               is="hover-button"
@@ -2404,6 +2466,24 @@
           "id": "help_page_external",
           "label": "t:sections.global.settings.button_external.label",
           "default": false
+        }
+      ]
+    },
+    {
+      "type": "particle_meter_loan",
+      "limit": 1,
+      "name": "t:sections.main-product.blocks.particle_meter_loan.name",
+      "settings": [
+        {
+          "type": "url",
+          "id": "booking_url",
+          "label": "t:sections.main-product.blocks.particle_meter_loan.booking_url"
+        },
+        {
+          "type": "number",
+          "id": "deposit_usd",
+          "label": "t:sections.main-product.blocks.particle_meter_loan.deposit_usd",
+          "info": "t:sections.main-product.blocks.particle_meter_loan.deposit_info"
         }
       ]
     },

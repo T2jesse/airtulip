@@ -1,0 +1,39 @@
+{%- doc -%}
+  @param {product} loan - Meter loan product
+  @param {string} booking - Founder calendar URL
+  @param {string} section_id - Unique section identifier
+{%- enddoc -%}
+{%- liquid
+  assign variant = loan.selected_or_first_available_variant
+  assign call_label = 'products.meter_loan.call' | t
+  if localization.country.iso_code == 'US' and cart.currency.iso_code == 'USD'
+    if variant.available and variant.sku == 'ATS-PM-7D'
+      assign meter_id = variant.id
+    elsif theme.role == 'unpublished' and loan == blank
+      # Shopify hides the draft product from all_products on the headboard preview.
+      assign meter_id = 68280876368162
+    endif
+  endif
+-%}
+<div class="meter-actions">
+  {%- if meter_id != blank -%}
+    <form method="post" action="{{ routes.cart_add_url }}" id="MeterForm-{{ section_id }}" is="product-form">
+      <input type="hidden" name="id" value="{{ meter_id }}">
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" class="button button--primary button--sm" is="hover-button">
+        <span class="btn-fill" data-fill></span>
+        <span class="btn-text">{{ 'products.meter_loan.add' | t }}</span>
+      </button>
+      <div class="product-form__error-message text-sm" role="alert" hidden></div>
+    </form>
+  {%- endif -%}
+  {%- if booking != blank -%}
+    {%- render 'button', label: call_label, link: booking, style: 'secondary', size: 'sm' -%}
+  {%- endif -%}
+</div>
+{% stylesheet %}
+  .meter-actions { display: flex; align-items: flex-start; gap: 10px; }
+  .meter-actions > * { flex: 1 1 0; min-width: 0; }
+  .meter-actions .button { width: 100%; min-height: 48px; padding-inline: 6px; font-size: clamp(12px, 3.5vw, 15px); }
+  .meter-actions .product-form__error-message { margin-top: 8px; }
+{% endstylesheet %}

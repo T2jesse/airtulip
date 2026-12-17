@@ -162,7 +162,9 @@
                                   assign money_price = item.original_price | money_with_currency
                                 endif
                               -%}
-                              {%- if item.original_price != item.final_price -%}
+                              {%- if item.product.handle == 'sleep-air-purifier-headboard' and item.original_price > item.final_price -%}
+                                {%- render 'headboard-price-row', original: item.original_price, final: item.final_price -%}
+                              {%- elsif item.original_price != item.final_price -%}
                                 <span class="sr-only">{{ 'products.price.regular_price' | t }}</span>
                                 <span class="price__sale inline-flex items-center relative">{{ money_price }}</span>
                                 <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>

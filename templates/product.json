@@ -172,6 +172,13 @@
             "button_icon": false
           }
         },
+        "pdp_meter_loan": {
+          "type": "particle_meter_loan",
+          "settings": {
+            "booking_url": "https://links.t2consulting.co/widget/booking/Olkf9RVkiRZAHadoesx8?utm_source=airtulip&utm_medium=website&utm_campaign=particle_meter_loan&utm_content=headboard_pdp",
+            "deposit_usd": 250
+          }
+        },
         "pdp_product_tabs": {
           "type": "tabbed_content",
           "settings": {
@@ -218,6 +225,7 @@
         "shop_pay_installments_7pLmQe",
         "pdp_truemed_widget",
         "pdp_founder_call",
+        "pdp_meter_loan",
         "pdp_product_tabs",
         "sticky_buy_button"
       ],

@@ -1,0 +1,139 @@
+{%- doc -%}
+  @param {product} product - Headboard on this product page
+{%- enddoc -%}
+<p class="at-sticky-name font-medium">{{ product.title | split: ' - ' | first | escape }}</p>
+<headboard-options class="at-sticky-pickers">
+  {%- for option in product.options_with_values -%}
+    <label>
+      <span class="sr-only">{{ option.name | escape }}</span>
+      <select aria-label="{{ option.name | escape }}">
+        {%- for value in option.values -%}
+          <option value="{{ value.id }}" {% if value.selected %}selected{% endif %}>{{ value | escape }}</option>
+        {%- endfor -%}
+      </select>
+      <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="m1 1.5 5 5 5-5" stroke="currentColor" stroke-width="1.5"/></svg>
+    </label>
+  {%- endfor -%}
+</headboard-options>
+{% javascript %}
+  if (!customElements.get('headboard-options')) {
+    customElements.define('headboard-options', class extends HTMLElement {
+      connectedCallback() {
+        const bar = this.closest('product-sticky-form');
+        const form = document.getElementById(bar.getAttribute('form'));
+        const info = form?.closest('product-info');
+        if (!info) return;
+        this.listeners = new AbortController();
+        const options = { signal: this.listeners.signal };
+        const controls = Array.from(this.querySelectorAll('select'));
+        const sync = () => {
+          const checked = info.querySelectorAll('variant-picker input[data-option-value-id]:checked');
+          controls.forEach((select, index) => {
+            if (checked[index]) select.value = checked[index].dataset.optionValueId;
+          });
+        };
+        this.addEventListener('change', event => {
+          const select = event.target;
+          const radio = info.querySelector('variant-picker input[data-option-value-id="' + CSS.escape(select.value) + '"]');
+          if (!radio || radio.disabled) return sync();
+          if (radio.checked) return;
+          // Use the theme's own variant request and availability checks.
+          this.pending = { select, id: radio.id };
+          radio.click();
+        }, options);
+        form.addEventListener('variant:change', () => {
+          sync();
+          const last = this.pending;
+          setTimeout(() => { if (this.pending === last) this.pending = null; }, 350);
+        }, options);
+        // Concept restores focus to the main radio after replacing the picker.
+        info.addEventListener('focusin', event => {
+          if (this.pending?.id !== event.target.id) return;
+          const select = this.pending.select;
+          this.pending = null;
+          if (getComputedStyle(this).visibility === 'visible') select.focus({ preventScroll: true });
+        }, options);
+        sync();
+      }
+      disconnectedCallback() {
+        this.listeners?.abort();
+      }
+    });
+  }
+{% endjavascript %}
+{% stylesheet %}
+  .product-sticky-form--layout-full .product-sticky-form__card:has(.at-sticky-pickers) {
+    width: 100%;
+    min-width: 0;
+    max-width: 744px;
+    padding: 12px 16px;
+  }
+  .product-sticky-form__variant:has(.at-sticky-pickers) {
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    gap: 16px;
+  }
+  .product-sticky-form__variant:has(.at-sticky-pickers) [data-sticky-product-media] {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 9px;
+  }
+  .product-sticky-form__variant:has(.at-sticky-pickers) [data-sticky-product-media] img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .at-sticky-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title controls" "price controls";
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .at-sticky-name { grid-area: title; font-size: 16px; line-height: 1.2; }
+  .at-sticky-info .product__price { grid-area: price; }
+  .at-sticky-info .at-sale-row { font-size: 18px; }
+  .at-sticky-pickers {
+    grid-area: controls;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    width: 214px;
+  }
+  .at-sticky-pickers label { position: relative; }
+  .at-sticky-pickers select {
+    display: block;
+    width: 100%;
+    height: 44px;
+    cursor: pointer;
+    appearance: none;
+    background: rgb(var(--color-background));
+    color: inherit;
+    border: 1px solid rgb(var(--color-foreground) / .24);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 0 24px 0 12px;
+  }
+  .at-sticky-pickers select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .at-sticky-pickers svg { position: absolute; top: calc(50% - 4px); right: 10px; pointer-events: none; }
+  .product-sticky-form__variant:has(.at-sticky-pickers) > .button { min-height: 46px; padding-inline: 24px; }
+  @media (max-width: 767px) {
+    .product-sticky-form--layout-full:has(.at-sticky-pickers) { padding-inline: 8px; }
+    .product-sticky-form--layout-full .product-sticky-form__card:has(.at-sticky-pickers) { padding: 10px; }
+    .product-sticky-form__variant:has(.at-sticky-pickers) { grid-template-columns: clamp(50px, 16vw, 66px) minmax(0, 1fr) 44px; gap: 10px; }
+    .at-sticky-info { grid-template-columns: minmax(0, 1fr); grid-template-areas: "price" "controls"; gap: 6px; }
+    .at-sticky-name { display: none; }
+    .at-sticky-pickers { width: 100%; gap: 6px; }
+    .at-sticky-pickers select { height: 38px; font-size: 14px; padding-inline: 8px 20px; }
+    .at-sticky-pickers svg { right: 7px; width: 10px; }
+    .product-sticky-form .at-sticky-info .at-sale-row { font-size: clamp(13px, 4.15vw, 17px); }
+    .product-sticky-form__variant:has(.at-sticky-pickers) > .button { padding: 0; min-height: 44px; width: 44px; height: 44px; }
+  }
+  @media (max-width: 359px) {
+    .product-sticky-form__variant:has(.at-sticky-pickers) { gap: 6px; grid-template-columns: 44px minmax(0,1fr) 44px; }
+    .at-sticky-pickers select { padding-left: 5px; font-size: 13px; }
+  }
+{% endstylesheet %}

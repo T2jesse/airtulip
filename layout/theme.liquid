@@ -53,6 +53,8 @@
 
     <script src="{{ 'vendor.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    {% # The shared script also controls inline chat and payment help without the mobile dock. %}
+    <script src="{{ 'mobile-dock.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'announcement-bar.js' | asset_url }}" defer="defer"></script>
 
     {%- if settings.enable_tab_attention -%}

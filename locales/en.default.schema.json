@@ -3593,6 +3593,12 @@
             }
           }
         },
+        "particle_meter_loan": {
+          "name": "Particle meter loan",
+          "booking_url": "Founder booking link",
+          "deposit_usd": "Loan fee (USD)",
+          "deposit_info": "Match the loan SKU price in whole dollars. Clear the amount or link to hide the offer."
+        },
         "sticky_buy_button": {
           "name": "Sticky buy button",
           "settings": {

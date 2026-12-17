@@ -53,6 +53,15 @@
   {%- if on_sale %} price--on-sale{% endif -%}
   {%- if class != blank %} {{ class }}{% endif -%}"
 >
+  {%- if on_sale and product.handle == 'sleep-air-purifier-headboard' and automatic_discount > 0 -%}
+    {%- liquid
+      assign starts_at = false
+      if target == product and product.price_varies
+        assign starts_at = true
+      endif
+      render 'headboard-price-row', original: compare_at_price, final: price, starts_at: starts_at
+    -%}
+  {%- else -%}
   {%- if on_sale -%}
     <span class="sr-only">{{ 'products.price.sale_price' | t }}</span>
   {%- endif -%}
@@ -96,6 +105,8 @@
         endif
       -%}
     </span>
+  {%- endif -%}
+
   {%- endif -%}
 
   {%- unless hide_unit_price -%}

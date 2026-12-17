@@ -456,8 +456,29 @@
     "no_content": "This section doesn’t currently include any content. Add content to this section using the sidebar."
   },
   "products": {
+    "meter_loan": {
+      "heading": "Borrow A Particle Meter",
+      "terms": "{{ deposit }} deposit · {{ deposit }} Off a headboard after return",
+      "approval": "Add the particle meter to your cart for a seven-day loan. The kit includes instructions and fabric swatches.",
+      "measure": "Use the Temtop Airing-2000 to compare particle levels in your bedroom for one week.",
+      "return": "Send it back with the included label. Once AirTulip receives the meter, you can take {{ fee }} off an AirTulip Sleep headboard.",
+      "call": "Talk With Arjen",
+      "model": "Temtop Airing-2000",
+      "intro": "Compare airborne particle levels by your pillow and across your bedroom.",
+      "price": "{{ fee }} USD deposit · 7 days",
+      "credit_html": "Get <strong>{{ fee }} off an AirTulip Sleep headboard</strong> once AirTulip receives the meter back.",
+      "add": "Add to Cart",
+      "kit": "What’s In The Kit?",
+      "kit_answer": "You’ll receive the Temtop Airing-2000, instructions, AirTulip fabric swatches and a return label.",
+      "readings": "What Can I Measure?",
+      "readings_answer": "The meter counts airborne particles by size and displays PM2.5 and PM10 readings. Compare the air at pillow height with another spot in your room, or take readings in the same place at different times.",
+      "send_back": "How Do I Return The Meter?",
+      "send_back_answer": "After seven days, repack the meter and use the included return label to send it back to AirTulip. You can use your headboard discount once we receive the meter.",
+      "headboard": "Explore The AirTulip Sleep Headboard"
+    },
     "headboard": {
-      "holiday_offer": "Save $500 For a Limited Time with Our Best Sale of the Year",
+      "sale_savings": "SAVE {{ amount }}",
+      "holiday_offer": "Our Best Sale of the Year",
       "terms": "Automatic in cart · One headboard per order",
       "holiday_button_html": "Shop & Save $500",
       "holiday_cart": "Holiday Sale",

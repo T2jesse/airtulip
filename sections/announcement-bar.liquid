@@ -58,6 +58,9 @@
     if headboard_discount == blank
       assign announcements = announcements | reject: 'id', 'announcement_headboard'
     endif
+    if localization.country.iso_code != 'US'
+      assign announcements = announcements | reject: 'id', 'announcement-2' | reject: 'id', 'announcement_dQtrRm'
+    endif
     assign announcements_count = announcements.size
     if section.settings.enable_language_selector and localization.available_languages.size > 1
       assign enable_language_selector = true
@@ -156,6 +159,10 @@
             </button>
           {%- endif -%}
         {%- endif -%}
+      </div>
+    {%- elsif localization.country.iso_code != 'US' and pages.faqs != blank -%}
+      <div class="announcement-bar h-full flex items-center justify-center">
+        <a class="announcement__content flex items-center" href="{{ pages.faqs.url }}">Shipping And Returns</a>
       </div>
     {%- endif -%}
 

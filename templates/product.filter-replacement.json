@@ -163,7 +163,7 @@
         "liquid_f9YK6r": {
           "type": "liquid",
           "settings": {
-            "liquid": "<div id=\"truemed-prequalify\" style=\"font-size: 14px;\" icon-height=\"12\" data-public-id=\"tm_qual_r9u205ahnk\"></div>\n<script src=\"https://static.truemed.com/widgets/product-page-widget.min.js\" defer></script>"
+            "liquid": "{% if localization.country.iso_code == 'US' %}<div id=\"truemed-prequalify\" style=\"font-size: 14px;\" icon-height=\"12\" data-public-id=\"tm_qual_r9u205ahnk\"></div>\n<script src=\"https://static.truemed.com/widgets/product-page-widget.min.js\" defer></script>{% endif %}"
           }
         },
         "pdp_product_tabs": {
@@ -187,7 +187,7 @@
             "tab_3_page": "headboard-dimensions",
             "tab_4_heading": "Delivery & Shipping",
             "tab_4_icon": "truck",
-            "tab_4_content": "<p><strong>Replacement filters:</strong> Typical delivery is within about <strong>two weeks</strong> when ordered separately.</p>",
+            "tab_4_content": "<p><strong>Replacement filters:</strong> Separately ordered filters typically arrive in about <strong>two weeks</strong> in the U.S.</p>",
             "tab_4_page": ""
           }
         },
@@ -256,8 +256,8 @@
           "settings": {
             "icon": "return",
             "custom_icon": "",
-            "heading": "30-night sleep trial",
-            "text": "<p>Try it at home. If AirTulip Sleep is not right for you, return within 30 days for a full product refund (<strong>shipping both ways excluded</strong>)—see FAQ for details.</p>",
+            "heading": "Choose Your Size",
+            "text": "<p>Match the kit to your AirTulip Sleep headboard size.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -267,8 +267,8 @@
           "settings": {
             "icon": "shield",
             "custom_icon": "",
-            "heading": "Lifetime Warranty",
-            "text": "<p>Manufacturing defects covered in year one. Pairing with an active <strong>filter subscription</strong> unlocks a lifetime warranty. Learn more.</p>",
+            "heading": "A Year Of Filtration",
+            "text": "<p>Each kit includes pre-filters, activated carbon and HEPA filters.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -278,8 +278,8 @@
           "settings": {
             "icon": "map_pin",
             "custom_icon": "",
-            "heading": "Hand-assembled in the U.S.",
-            "text": "<p>Proudly handcrafted in <strong>New York City and Detroit</strong>. Sized and upholstered for your bed, not mass-produced shelves.</p>",
+            "heading": "Annual Delivery",
+            "text": "<p>Choose a one-time purchase or subscribe for annual delivery.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -289,8 +289,8 @@
           "settings": {
             "icon": "time",
             "custom_icon": "",
-            "heading": "Transparent lead time",
-            "text": "<p>Because each unit is made to order, expect roughly <strong>8 weeks</strong> before shipment. We communicate milestones so you can plan install and mattress height.</p>",
+            "heading": "U.S. Delivery",
+            "text": "<p>Separately ordered filter kits typically arrive in about two weeks in the U.S.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -306,7 +306,7 @@
         "style": "with-border",
         "columns": 4,
         "text_alignment": "left",
-        "heading": "Bespoke American Craftsmanship, Fully Guaranteed",
+        "heading": "Your Annual Filter Kit",
         "heading_size": "title-lg tracking-heading",
         "heading_max_width": "medium",
         "heading_alignment": "text-center md:items-center",
@@ -357,7 +357,7 @@
           "type": "button",
           "settings": {
             "button_label": "Read the engineering story",
-            "button_link": "/pages/about",
+            "button_link": "shopify://pages/about",
             "button_style": "secondary",
             "button_size": "md",
             "button_icon": true,
@@ -778,7 +778,7 @@
         "tx": {
           "type": "text",
           "settings": {
-            "text": "<p><br/>Customize your comfort and protect your investment for the long haul. If you are deciding between Pearl and Stone, start with a <strong>free fabric swatch</strong> to see the texture in your space. </p><p>Then, ensure pristine air quality year-round with seamless filter replacements. Best of all, your peace of mind is permanent: maintaining an active filter subscription unlocks a <strong>lifetime warranty on your AirTulip Sleep unit, </strong>keeping you covered forever.</p>",
+            "text": "<p>Compare Pearl and Stone at home with free fabric swatches.</p><p>AirTulip Sleep includes a <strong>one-year warranty</strong> against manufacturing defects. Lifetime coverage requires an active filter subscription.</p>",
             "text_font": "body",
             "text_size": "subtext-md",
             "text_max_size": 32,
@@ -794,7 +794,7 @@
           "type": "button",
           "settings": {
             "button_label": "Order a Free Fabric Swatch",
-            "button_link": "/products/free-air-purifier-headboard-fabric-color-swatch-box",
+            "button_link": "shopify://products/free-air-purifier-headboard-fabric-color-swatch-box",
             "button_style": "primary",
             "button_size": "md",
             "button_external": false,
@@ -805,7 +805,7 @@
           "type": "button",
           "settings": {
             "button_label": "Shop Replacement Filters",
-            "button_link": "/products/replacement-filter-set",
+            "button_link": "shopify://products/replacement-filter-set",
             "button_style": "secondary",
             "button_size": "md",
             "button_external": false,
@@ -920,8 +920,8 @@
         "question_hkyG8Q": {
           "type": "question",
           "settings": {
-            "title": "Is there a trial period and what is the warranty on AirTulip Sleep?",
-            "text": "<p>Yes, we offer a 30-day sleep trial. If you're not completely satisfied, you can return it within 30 days for a full refund (excl. shipping fees both ways). AirTulip Sleep also comes with a one-year warranty covering any manufacturing defects.</p>",
+            "title": "When should I replace each filter?",
+            "text": "<p>As a guide, replace pre-filters every three months, carbon filters every six months and HEPA filters annually. Timing depends on your environment.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }

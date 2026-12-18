@@ -38,6 +38,7 @@
 
     {%- liquid
       render 'social-meta-tags'
+      render 'airtulip-structured-data'
       
       render 'css-variables'
       echo 'theme.css' | asset_url | stylesheet_tag: preload: true
@@ -111,6 +112,6 @@
       <script src="{{ 'instant-page.js' | asset_url }}" type="module" fetchpriority="low" defer="defer"></script>
     {%- endif -%}
 
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a6b82a4f84104f943f901e6"></script>
+    <script defer src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a6b82a4f84104f943f901e6"></script>
   </body>
 </html>

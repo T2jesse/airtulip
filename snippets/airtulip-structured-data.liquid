@@ -1,0 +1,106 @@
+{%- doc -%}
+  Describes AirTulip on the homepage and adds a market-aware shopping breadcrumb to product pages.
+  Describes the US particle meter loan as a service while the product template handles the deposit.
+{%- enddoc -%}
+
+{%- liquid
+  assign organization_id = shop.url | append: '/#organization'
+  assign home_url = request.origin | append: routes.root_url
+-%}
+
+{%- if request.page_type == 'index' -%}
+  {%- capture organization -%}
+    {
+      "@context": "https://schema.org",
+      "@type": "OnlineStore",
+      "sameAs": [
+        {%- assign separator = '' -%}
+        {%- assign networks = 'social_facebook_link,social_instagram_link,social_twitter_link' | split: ',' -%}
+        {%- for network in networks -%}
+          {%- if settings[network] != blank -%}
+            {{ separator }}{{ settings[network] | json }}
+            {%- assign separator = ',' -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ],
+      "@id": {{ organization_id | json }},
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | append: '/' | json }}
+      {%- if settings.logo != blank -%}
+        {%- assign logo_url = settings.logo | image_url: width: 600 -%}
+        {%- assign logo_prefix = logo_url | slice: 0, 2 -%}
+        {%- if logo_prefix == '//' -%}
+          {%- assign logo_url = logo_url | prepend: 'https:' -%}
+        {%- endif -%}
+        ,"logo": {{ logo_url | json }}
+      {%- endif -%}
+    }
+  {%- endcapture -%}
+  <script type="application/ld+json">{{ organization | replace: '<', '\u003c' }}</script>
+{%- elsif request.page_type == 'page' and page.handle == 'about' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "url": {{ canonical_url | json }},
+      "mainEntity": {
+        "@type": "OnlineStore",
+        "@id": {{ organization_id | json }},
+        "name": {{ shop.name | json }},
+        "founder": {
+          "@type": "Person",
+          "@id": {{ shop.url | append: '/pages/about#arjen-de-jong' | json }},
+          "name": "Arjen de Jong"
+        }
+      }
+    }
+  </script>
+{%- elsif request.page_type == 'product' -%}
+  {%- capture product_data -%}
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": {{ 'general.breadcrumbs.home' | t | json }},
+              "item": {{ home_url | json }}
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": {{ 'general.search.products' | t | json }},
+              "item": {{ request.origin | append: routes.all_products_collection_url | json }}
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": {{ product.title | json }},
+              "item": {{ canonical_url | json }}
+            }
+          ]
+        }
+        {%- if template.suffix == 'particle-meter' and product.handle == 'air-particle-meter-loan' and localization.country.iso_code == 'US' and cart.currency.iso_code == 'USD' -%}
+          {%- assign fee = product.selected_or_first_available_variant.price | money_without_trailing_zeros -%}
+          {%- capture terms -%}
+            {{ 'products.meter_loan.model' | t }}. {{ 'products.meter_loan.price' | t: fee: fee }}. {{ 'products.meter_loan.credit_html' | t: fee: fee | strip_html }}
+          {%- endcapture -%}
+          ,{
+            "@type": "Service",
+            "@id": {{ canonical_url | append: '#meter-loan' | json }},
+            "name": {{ product.title | json }},
+            "serviceType": "Air particle meter loan",
+            "description": {{ terms | strip | json }},
+            "url": {{ canonical_url | json }},
+            "areaServed": { "@type": "Country", "name": "United States" },
+            "provider": { "@type": "OnlineStore", "name": {{ shop.name | json }}, "@id": {{ organization_id | json }} }
+          }
+        {%- endif -%}
+      ]
+    }
+  {%- endcapture -%}
+  <script type="application/ld+json">{{ product_data | replace: '<', '\u003c' }}</script>
+{%- endif -%}

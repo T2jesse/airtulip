@@ -19,7 +19,7 @@
       "type": "air-quality-research",
       "settings": {
         "layout": "feature",
-        "detail_url": "/pages/science#air-quality-study",
+        "detail_url": "shopify://pages/science#air-quality-study",
         "anchor": "air-quality-research",
         "show_carpet_video": true
       }
@@ -110,7 +110,7 @@
         "heading_q7Q3W7": {
           "type": "heading",
           "settings": {
-            "heading": "Sleep in a 100% Particle-Free Zone.",
+            "heading": "Filtered Air At Your Pillow.",
             "heading_size": "title-lg tracking-heading",
             "heading_tag": "h1",
             "highlighted_text": "none",
@@ -196,8 +196,8 @@
         "content_position_mobile": "items-start justify-start",
         "text_alignment_mobile": "left",
         "eyebrow_color": "#ffffff",
-        "eyebrow_label_1": "LIFETIME WARRANTY",
-        "eyebrow_label_2": "Dual HEPA H14",
+        "eyebrow_label_1": "MADE TO ORDER",
+        "eyebrow_label_2": "H14 HEPA",
         "eyebrow_label_3": "30-NIGHT TRIAL",
         "color_text": "#ffffff",
         "color_highlight": "#e0a580",

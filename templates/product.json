@@ -200,7 +200,7 @@
             "tab_3_page": "headboard-dimensions",
             "tab_4_heading": "Shipping",
             "tab_4_icon": "truck",
-            "tab_4_content": "<p><strong>Headboard fulfillment:</strong> AirTulip Sleep is <strong>made to order</strong> with an approximately <strong>8-week production lead time</strong>. We keep you informed on build progress and your estimated ship date.</p><p><strong>Replacement filters:</strong> Typical delivery is within about <strong>two weeks</strong> when ordered separately.</p>",
+            "tab_4_content": "<p><strong>Headboard fulfillment:</strong> AirTulip Sleep is <strong>made to order</strong> with an approximately <strong>8-week production lead time</strong>. We keep you informed on build progress and your estimated ship date.</p><p><strong>Replacement filters:</strong> Separately ordered filters typically arrive in about <strong>two weeks</strong> in the U.S.</p>",
             "tab_4_page": ""
           }
         },
@@ -288,8 +288,8 @@
           "settings": {
             "icon": "return",
             "custom_icon": "",
-            "heading": "30-night sleep trial",
-            "text": "<p>Try it at home. If AirTulip Sleep is not right for you, return within 30 days for a full product refund (<strong>shipping both ways excluded</strong>)—see FAQ for details.</p>",
+            "heading": "30-Night Sleep Trial",
+            "text": "<p>Request a return within <strong>30 days of delivery</strong>. Keep the original crate and packaging. Shipping both ways is excluded from the refund, and repacking may cost extra.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -299,8 +299,8 @@
           "settings": {
             "icon": "shield",
             "custom_icon": "",
-            "heading": "Lifetime Warranty",
-            "text": "<p>Manufacturing defects covered in year one. Pairing with an active <strong>filter subscription</strong> unlocks a lifetime warranty. Learn more.</p>",
+            "heading": "Headboard Warranty",
+            "text": "<p>AirTulip Sleep includes a <strong>one-year warranty</strong> against manufacturing defects. Lifetime coverage requires an active filter subscription.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -338,7 +338,7 @@
         "style": "with-border",
         "columns": 4,
         "text_alignment": "left",
-        "heading": "Bespoke American Craftsmanship, 100% Guaranteed",
+        "heading": "Craftsmanship And Care",
         "heading_size": "title-lg tracking-heading",
         "heading_max_width": "large",
         "heading_alignment": "text-center md:items-center",
@@ -825,7 +825,7 @@
         "tx": {
           "type": "text",
           "settings": {
-            "text": "<p><br/>Customize your comfort and protect your investment for the long haul. If you are deciding between Pearl and Stone, start with a <strong>free fabric swatch</strong> to see the texture in your space. </p><p>Then, ensure pristine air quality year-round with seamless filter replacements. Best of all, your peace of mind is permanent: maintaining an active filter subscription unlocks a <strong>lifetime warranty on your AirTulip Sleep unit, </strong>keeping you covered forever.</p>",
+            "text": "<p>Compare Pearl and Stone at home with free fabric swatches.</p><p>AirTulip Sleep includes a <strong>one-year warranty</strong> against manufacturing defects. Lifetime coverage requires an active filter subscription.</p>",
             "text_font": "body",
             "text_size": "subtext-md",
             "text_max_size": 32,
@@ -841,7 +841,7 @@
           "type": "button",
           "settings": {
             "button_label": "Order a Free Fabric Swatch",
-            "button_link": "/products/free-air-purifier-headboard-fabric-color-swatch-box",
+            "button_link": "shopify://products/free-air-purifier-headboard-fabric-color-swatch-box",
             "button_style": "primary",
             "button_size": "md",
             "button_external": false,
@@ -852,7 +852,7 @@
           "type": "button",
           "settings": {
             "button_label": "Shop Replacement Filters",
-            "button_link": "/products/replacement-filter-set",
+            "button_link": "shopify://products/replacement-filter-set",
             "button_style": "secondary",
             "button_size": "md",
             "button_external": false,
@@ -967,7 +967,7 @@
           "type": "question",
           "settings": {
             "title": "Is there a trial period and what is the warranty on AirTulip Sleep?",
-            "text": "<p>Yes, we offer a 30-day sleep trial. If you're not completely satisfied, you can return it within 30 days for a full refund (excl. shipping fees both ways). AirTulip Sleep also comes with a one-year warranty covering any manufacturing defects.</p>",
+            "text": "<p>Request a return within <strong>30 days of delivery</strong>. Keep the original crate and packaging. Shipping both ways is excluded from the refund, and repacking may cost extra.</p><p>AirTulip Sleep includes a <strong>one-year warranty</strong> against manufacturing defects. Lifetime coverage requires an active filter subscription.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }

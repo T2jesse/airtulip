@@ -131,7 +131,7 @@
           "type": "question",
           "settings": {
             "title": "What is the 30-night sleep trial?",
-            "text": "<p>Try AirTulip Sleep at home. If it is not right for you, request a return within <strong>30 nights</strong> for a <strong>full product refund</strong>. <strong>Shipping costs both ways are excluded</strong> from the refund. Please return the unit in good condition with original packaging where possible.</p>",
+            "text": "<p>Request a return within <strong>30 days of delivery</strong>. Keep the original crate and packaging. Shipping both ways is excluded from the refund, and repacking may cost extra.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }
@@ -257,7 +257,7 @@
           "type": "question",
           "settings": {
             "title": "What warranty is included?",
-            "text": "<p>AirTulip Sleep includes a <strong>one-year warranty</strong> against manufacturing defects. An active <strong>filter subscription</strong> may unlock extended unit protection as described on the product page—confirm the current offer before purchase.</p>",
+            "text": "<p>AirTulip Sleep includes a <strong>one-year warranty</strong> against manufacturing defects. Lifetime coverage requires an active filter subscription.</p>",
             "highlighted_text": "none",
             "highlighted_scribble": "circle"
           }

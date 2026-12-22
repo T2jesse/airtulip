@@ -172,7 +172,7 @@
         "divider": false,
         "full_width": false,
         "rounded": false,
-        "enable_parallax": true
+        "enable_parallax": false
       }
     },
     "footer-copyright": {
@@ -191,7 +191,7 @@
         "divider": false,
         "full_width": true,
         "rounded": true,
-        "enable_parallax": true
+        "enable_parallax": false
       }
     }
   },

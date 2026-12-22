@@ -66,8 +66,6 @@
     & > .variant-picker { margin-block-start: var(--sp-4); }
     & > .product-form-wrapper { margin-block-start: var(--sp-5); }
     & > .product__price .price__regular { font-size: clamp(22px, 2vw, 26px); }
-    & .headboard-holiday-note { font-size: 16px; margin-block-start: var(--sp-1); text-wrap: balance; }
-    & .headboard-holiday-note span { margin-block-start: var(--sp-1); }
   }
   #shopify-section-{{ section.id }} .meter-loan {
     scroll-margin-block-start: 10rem;
@@ -107,7 +105,6 @@
   }
   @media screen and (max-width: 767px) {
     #shopify-section-{{ section.id }} [data-headboard-purchase] > .product__price { margin-block-start: 10px; }
-    #shopify-section-{{ section.id }} [data-headboard-purchase] .headboard-holiday-note { font-size: 15px; max-width: 320px; }
   }
 
   #shopify-section-{{ section.id }} {
@@ -423,10 +420,6 @@
                 <div class="no-js-hidden" id="Price-{{ section.id }}-{{ product.id }}">
                   {%- render 'product-price', product: product, use_variant: true, variant: pdp_variant, automatic_discount: headboard_discount, class: 'flex flex-wrap items-baseline gap-2 lg:gap-1d5' -%}
 
-                  {%- if headboard_discount > 0 and pdp_variant.price > headboard_discount -%}
-                    <p class="headboard-holiday-note text-sm leading-tight"><strong>{{ 'products.headboard.holiday_offer' | t }}</strong>
-                      <span class="block text-sm text-opacity">{{ 'products.headboard.terms' | t }}</span></p>
-                  {%- endif -%}
                   
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="text-opacity text-sm font-medium leading-tight" id="VolumeNote-{{ section.id }}-{{ product.id }}">
